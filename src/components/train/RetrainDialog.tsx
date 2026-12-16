@@ -97,7 +97,7 @@ export function RetrainDialog({ onClose }: { onClose: () => void }) {
             Words need {MIN_SAMPLES_FOR_NETWORK}+ samples to be included. Your own recordings count more than the starter
             library&apos;s. For words with 4+ of your own samples, the newest is held back to measure accuracy honestly; the new network
             replaces the current one only if it does at least as well there (the pre-trained one only if it does better). Training
-            runs in the background; you can keep using SignBridge.
+            runs in the background; you can keep using SignMate.
           </p>
           {eligible.length < 2 && <p className="form__error">Record at least {MIN_SAMPLES_FOR_NETWORK} samples for 2 or more words first.</p>}
         </>
@@ -160,7 +160,7 @@ export function RetrainDialog({ onClose }: { onClose: () => void }) {
           </dl>
           <p className="muted">
             {training.summary.validationAccuracy === null
-              ? "Record 4+ samples per word so SignBridge can hold one back and measure accuracy."
+              ? "Record 4+ samples per word so SignMate can hold one back and measure accuracy."
               : "Held-out accuracy is measured on recordings the network never saw, from the same signers. Accuracy for new people is usually lower: record samples from several people."}
           </p>
         </div>

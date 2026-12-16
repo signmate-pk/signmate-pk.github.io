@@ -60,7 +60,7 @@ function importSummaryText(summary: ImportSummary): string {
   return text;
 }
 
-/** Training Studio: teach SignBridge each word by recording a few samples. */
+/** Training Studio: teach SignMate each word by recording a few samples. */
 export function TrainPage() {
   const snapshot = useLibrary();
   const settings = useSettings();
@@ -154,7 +154,7 @@ export function TrainPage() {
         <div>
           <h1>Training Studio</h1>
           <p className="muted">
-            {snapshot.languageName} ({snapshot.language}). Teach SignBridge each sign with a few recordings. Everything stays
+            {snapshot.languageName} ({snapshot.language}). Teach SignMate each sign with a few recordings. Everything stays
             on this computer.
           </p>
         </div>

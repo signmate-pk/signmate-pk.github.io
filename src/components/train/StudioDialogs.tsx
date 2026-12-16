@@ -70,7 +70,7 @@ export function BulkSetupDialog({
       ) : (
         <>
           <p>
-            <strong>{count}</strong> of the {listSize} words in the current list have fewer than {target} samples. SignBridge
+            <strong>{count}</strong> of the {listSize} words in the current list have fewer than {target} samples. SignMate
             will go through them one by one: countdown, sign, next. No clicking needed.
           </p>
           <ul className="keys">

@@ -4,7 +4,7 @@
  */
 import { useSyncExternalStore } from "react";
 
-export type Route = "home" | "translate" | "text" | "conversation" | "learn" | "train" | "settings" | "accuracy";
+export type Route = "home" | "translate" | "text" | "conversation" | "learn" | "train" | "settings" | "accuracy" | "poster";
 
 export const ROUTES: readonly { id: Route; label: string; operatorOnly?: boolean; inNav?: false }[] = [
   { id: "home", label: "Home" },
@@ -16,6 +16,8 @@ export const ROUTES: readonly { id: Route; label: string; operatorOnly?: boolean
   { id: "settings", label: "Settings", operatorOnly: true },
   // Opened from the Training Studio and Settings, not the top bar.
   { id: "accuracy", label: "Accuracy Test", operatorOnly: true, inNav: false },
+  // The printable exhibition poster, opened from the Home page's footer.
+  { id: "poster", label: "Poster", operatorOnly: true, inNav: false },
 ];
 
 // The website opens on the project's Home page; kiosk mode and the /translate/ link go straight to Translate.

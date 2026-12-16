@@ -180,7 +180,7 @@ function RecognitionSection() {
     <Section icon={<AudioLines aria-hidden="true" />} title="Recognition & speech">
       <SettingRow
         title="Confidence needed"
-        description={`A sign is added to the sentence only when SignBridge is at least this sure; otherwise it shows “?”. Now ${Math.round(settings.recognitionThreshold * 100)}% (${Math.round(fewShotThreshold(settings.recognitionThreshold) * 100)}% for a word you recorded but have not retrained yet).`}
+        description={`A sign is added to the sentence only when SignMate is at least this sure; otherwise it shows “?”. Now ${Math.round(settings.recognitionThreshold * 100)}% (${Math.round(fewShotThreshold(settings.recognitionThreshold) * 100)}% for a word you recorded but have not retrained yet).`}
       >
         {(id) => (
           <input
@@ -265,7 +265,7 @@ function RecognitionSection() {
             <button
               type="button"
               className="btn btn--small"
-              onClick={() => speak("Hello, I am SignBridge.", { voiceUri: settings.voiceUri, rate: settings.speechRate })}
+              onClick={() => speak("Hello, I am SignMate.", { voiceUri: settings.voiceUri, rate: settings.speechRate })}
               disabled={!speechSupported()}
             >
               Test

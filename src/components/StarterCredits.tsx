@@ -41,7 +41,7 @@ export function StarterCredits() {
 
   if (manifest === null) return null;
   if (manifest === "none" || typeof manifest.sources !== "object") {
-    return <p className="muted">This build has no starter library: SignBridge learns only from your own recordings.</p>;
+    return <p className="muted">This build has no starter library: SignMate learns only from your own recordings.</p>;
   }
   return (
     <div className="starter-credits">

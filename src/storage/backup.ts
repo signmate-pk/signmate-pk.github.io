@@ -176,10 +176,10 @@ export async function decodeBackup(file: Blob): Promise<BackupContent> {
   try {
     bytes = await gunzip(file);
   } catch {
-    throw new BackupError("This is not a SignBridge backup file (it could not be decompressed).");
+    throw new BackupError("This is not a SignMate backup file (it could not be decompressed).");
   }
   if (bytes.length < 8 || new TextDecoder().decode(bytes.subarray(0, 4)) !== MAGIC) {
-    throw new BackupError("This is not a SignBridge backup file.");
+    throw new BackupError("This is not a SignMate backup file.");
   }
   const headerLength = new DataView(bytes.buffer, bytes.byteOffset).getUint32(4, true);
   if (8 + headerLength > bytes.length) throw new BackupError("The backup file is incomplete (cut off while copying?).");
@@ -189,9 +189,9 @@ export async function decodeBackup(file: Blob): Promise<BackupContent> {
   } catch {
     throw new BackupError("The backup file is damaged.");
   }
-  if (!isObject(header) || header.format !== BACKUP_FORMAT) throw new BackupError("This is not a SignBridge backup file.");
+  if (!isObject(header) || header.format !== BACKUP_FORMAT) throw new BackupError("This is not a SignMate backup file.");
   if (!isNumber(header.version) || header.version > BACKUP_VERSION) {
-    throw new BackupError("This backup was made by a newer version of SignBridge. Update the app first.");
+    throw new BackupError("This backup was made by a newer version of SignMate. Update the app first.");
   }
   const base = 8 + headerLength;
   let skipped = 0;

@@ -56,15 +56,15 @@ export function classifyCameraError(error: unknown): CameraErrorKind {
 export const CAMERA_ERROR_TEXT: Record<CameraErrorKind, { title: string; detail: string }> = {
   "permission-denied": {
     title: "Camera permission is blocked",
-    detail: "Click the camera icon at the right of the address bar, choose “Allow”, and SignBridge will start by itself.",
+    detail: "Click the camera icon at the right of the address bar, choose “Allow”, and SignMate will start by itself.",
   },
   "not-found": {
     title: "No camera found",
-    detail: "Plug in a webcam. SignBridge will start as soon as one is connected.",
+    detail: "Plug in a webcam. SignMate will start as soon as one is connected.",
   },
   "in-use": {
     title: "The camera is busy",
-    detail: "Another app (Zoom, Teams, Camera…) is using it. Close that app; SignBridge keeps trying.",
+    detail: "Another app (Zoom, Teams, Camera…) is using it. Close that app; SignMate keeps trying.",
   },
   disconnected: {
     title: "Camera disconnected",
@@ -72,7 +72,7 @@ export const CAMERA_ERROR_TEXT: Record<CameraErrorKind, { title: string; detail:
   },
   insecure: {
     title: "Camera needs a secure address",
-    detail: "Open SignBridge from http://localhost (npm run dev / npm run preview) or over https.",
+    detail: "Open SignMate from http://localhost (npm run dev / npm run preview) or over https.",
   },
   unsupported: {
     title: "This browser cannot use a camera",

@@ -23,6 +23,7 @@ const PAGE_LABELS = {
   train: "Training Studio",
   settings: "Settings screen",
   accuracy: "Accuracy Test",
+  poster: "Poster",
 } as const;
 
 // Only the Home page and the Translate screen are in the first download; every other screen loads when
@@ -33,6 +34,7 @@ const LearnPage = lazy(() => import("./pages/LearnPage").then((module) => ({ def
 const TrainPage = lazy(() => import("./pages/TrainPage").then((module) => ({ default: module.TrainPage })));
 const SettingsPage = lazy(() => import("./pages/SettingsPage").then((module) => ({ default: module.SettingsPage })));
 const AccuracyPage = lazy(() => import("./pages/AccuracyPage").then((module) => ({ default: module.AccuracyPage })));
+const PosterPage = lazy(() => import("./pages/PosterPage").then((module) => ({ default: module.PosterPage })));
 
 const PAGES = {
   home: HomePage,
@@ -43,6 +45,7 @@ const PAGES = {
   train: TrainPage,
   settings: SettingsPage,
   accuracy: AccuracyPage,
+  poster: PosterPage,
 } as const;
 
 export function App() {

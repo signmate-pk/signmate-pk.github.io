@@ -70,6 +70,7 @@ let assetBase = "";
 let options: RecognizerOptions = { mirrored: true };
 let state: RecognizerStatus["state"] = "starting";
 let stateMessage: string | undefined;
+let modelLoading = true;
 let training: { cancelled: boolean } | null = null;
 let testing: { cancelled: boolean } | null = null;
 let queue: Promise<void> = Promise.resolve();
@@ -84,6 +85,7 @@ function status(): RecognizerStatus {
     words: index.wordIds.length,
     templates: index.templateCount,
     modelClasses: classifier?.classes ?? [],
+    modelLoading,
     modelAccuracy: classifier?.validationAccuracy ?? null,
     modelTrainedAt: classifier?.trainedAt ?? null,
     backend,
@@ -217,8 +219,12 @@ async function init(base: string, initialOptions: RecognizerOptions): Promise<vo
   new BroadcastChannel(LIBRARY_CHANNEL).onmessage = (event: MessageEvent<LibraryNotice>) => onLibraryNotice(event.data);
   // The few-shot recognizer works already; the network loads in the background.
   enqueue(async () => {
-    await loadModel();
-    sendStatus();
+    try {
+      await loadModel();
+    } finally {
+      modelLoading = false;
+      sendStatus();
+    }
   });
 }
 

@@ -77,10 +77,10 @@ describe("backup file", () => {
     expect(blob.size).toBeLessThan(raw);
   });
 
-  it("rejects files that are not SignBridge backups", async () => {
+  it("rejects files that are not SignMate backups", async () => {
     await expect(decodeBackup(new Blob(["hello world"]))).rejects.toBeInstanceOf(BackupError);
     const gzipped = await new Response(new Blob(["not a backup"]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
-    await expect(decodeBackup(gzipped)).rejects.toThrow(/not a SignBridge backup/);
+    await expect(decodeBackup(gzipped)).rejects.toThrow(/not a SignMate backup/);
   });
 
   it("rejects a cut-off file", async () => {

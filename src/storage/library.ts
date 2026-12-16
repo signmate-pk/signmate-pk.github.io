@@ -123,7 +123,7 @@ export class Library {
       this.initPromise = null;
       const message =
         error instanceof Error && error.name === "InvalidStateError"
-          ? "This browser window cannot store data (private/incognito mode?). Open SignBridge in a normal window."
+          ? "This browser window cannot store data (private/incognito mode?). Open SignMate in a normal window."
           : `Could not open the word library: ${error instanceof Error ? error.message : String(error)}`;
       this.publish({ state: "error", message });
     });

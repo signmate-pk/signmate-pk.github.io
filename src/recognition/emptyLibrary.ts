@@ -14,7 +14,7 @@ export interface EmptyLibraryNotice {
 
 export const EMPTY_LIBRARY_NOTICE: EmptyLibraryNotice = {
   title: "No signs loaded yet",
-  why: "SignBridge recognizes a sign by comparing it with recorded examples. This browser has none, so it cannot recognize anything yet.",
+  why: "SignMate recognizes a sign by comparing it with recorded examples. This browser has none, so it cannot recognize anything yet.",
   steps: [
     "Load a sign library: open the Training Studio, choose Import, pick a .signbridge file, then Merge.",
     "Or record your own: 3 to 5 samples per word in the Training Studio.",

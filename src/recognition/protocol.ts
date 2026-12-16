@@ -51,6 +51,8 @@ export interface RecognizerStatus {
   templates: number;
   /** Words the trained network knows (empty = no network yet). */
   modelClasses: string[];
+  /** True while the saved network is still loading in the background (the few-shot matcher already works). */
+  modelLoading?: boolean;
   modelAccuracy: number | null;
   modelTrainedAt: number | null;
   backend: string | null;

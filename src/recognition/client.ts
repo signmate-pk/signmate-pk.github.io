@@ -38,6 +38,7 @@ const INITIAL_STATUS: RecognizerStatus = {
   words: 0,
   templates: 0,
   modelClasses: [],
+  modelLoading: true,
   modelAccuracy: null,
   modelTrainedAt: null,
   backend: null,

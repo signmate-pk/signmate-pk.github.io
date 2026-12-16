@@ -121,7 +121,9 @@ export function PredictionCard() {
           {status.words} words · {status.templates} samples ·{" "}
           {status.modelClasses.length > 0
             ? `network trained on ${status.modelClasses.length} words${status.modelAccuracy !== null ? ` (${percent(status.modelAccuracy)} on held-out samples)` : ""}`
-            : "few-shot only (train the network in the Training Studio)"}
+            : status.modelLoading
+              ? "loading the neural network…"
+              : "few-shot only (train the network in the Training Studio)"}
         </p>
       )}
     </section>

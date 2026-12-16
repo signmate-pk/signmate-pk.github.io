@@ -19,6 +19,8 @@ import {
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { ROUTES, routeHref, routeParams, type Route } from "../app/router";
 import { Logo } from "../components/Logo";
+import { QrCode } from "../components/QrCode";
+import { PROBLEM_FACTS, RESULTS, RESULTS_LIMITS, RESULTS_METHOD, WHO_SOURCE } from "../data/facts";
 import { initialsOf, TEAM, TEAM_NOTE } from "../data/team";
 import { recognizer } from "../recognition/client";
 import { useSettings } from "../state/settings";
@@ -34,7 +36,7 @@ interface Feature {
   route?: Route;
 }
 
-const FEATURES: readonly Feature[] = [
+export const FEATURES: readonly Feature[] = [
   {
     icon: <Hand aria-hidden="true" />,
     title: "Live sign translation",
@@ -82,7 +84,7 @@ const FEATURES: readonly Feature[] = [
   },
 ];
 
-const STEPS: readonly { icon: ReactNode; title: string; text: string }[] = [
+export const STEPS: readonly { icon: ReactNode; title: string; text: string }[] = [
   {
     icon: <Camera aria-hidden="true" />,
     title: "The camera sees your hands",
@@ -100,7 +102,7 @@ const STEPS: readonly { icon: ReactNode; title: string; text: string }[] = [
   },
 ];
 
-const TECH = ["React 19", "TypeScript", "Vite", "MediaPipe", "TensorFlow.js", "Three.js", "IndexedDB", "Web Workers"];
+export const TECH = ["React 19", "TypeScript", "Vite", "MediaPipe", "TensorFlow.js", "Three.js", "IndexedDB", "Web Workers"];
 
 /** Words the hero illustration cycles through (all in the shipped vocabulary). */
 const DEMO_WORDS = ["HELLO", "THANK YOU", "PLEASE", "WATER", "HAPPY"];
@@ -245,6 +247,76 @@ function FeatureCard({ feature, kiosk, index }: { feature: Feature; kiosk: boole
   );
 }
 
+function WhyItMatters({ kiosk }: { kiosk: boolean }) {
+  return (
+    <section className="home-section" aria-labelledby="why-title" data-reveal>
+      <div className="home-section__head">
+        <p className="home-eyebrow">Why it matters</p>
+        <h2 id="why-title" className="home-section__title">
+          A conversation shouldn’t need an interpreter
+        </h2>
+        <p className="home-section__lead">
+          Most hearing people don’t know sign language, and an interpreter isn’t always there. So everyday moments, at a
+          doctor, a shop or a school, become hard for Deaf people. SignMate puts a translator on any laptop with a
+          webcam, free and offline.
+        </p>
+      </div>
+      <div className="home-facts">
+        {PROBLEM_FACTS.map((fact, index) => (
+          <div key={fact.value} className="home-fact" style={{ "--i": index } as CSSProperties}>
+            <span className="home-fact__value">{fact.value}</span>
+            <span className="home-fact__label">{fact.label}</span>
+          </div>
+        ))}
+      </div>
+      <p className="home-source">
+        Source:{" "}
+        {kiosk ? (
+          WHO_SOURCE.title
+        ) : (
+          <a href={WHO_SOURCE.url} target="_blank" rel="noopener noreferrer">
+            {WHO_SOURCE.title}
+          </a>
+        )}
+      </p>
+    </section>
+  );
+}
+
+function Results({ kiosk }: { kiosk: boolean }) {
+  return (
+    <section className="home-section" aria-labelledby="results-title" data-reveal>
+      <div className="home-section__head">
+        <p className="home-eyebrow">Results</p>
+        <h2 id="results-title" className="home-section__title">
+          Measured, not guessed
+        </h2>
+        <p className="home-section__lead">Tested on people the AI never saw while it was learning, the hardest and most honest test.</p>
+      </div>
+      <div className="home-results">
+        {RESULTS.map((result, index) => (
+          <div key={result.label} className="home-result" style={{ "--i": index } as CSSProperties}>
+            <span className="home-result__value">{result.value}</span>
+            <span className="home-result__label">{result.label}</span>
+            {result.detail && <span className="home-result__detail">{result.detail}</span>}
+          </div>
+        ))}
+      </div>
+      <div className="home-limits">
+        <p>
+          <strong>Honest limits.</strong> {RESULTS_LIMITS}
+        </p>
+        <p className="home-limits__method">{RESULTS_METHOD}</p>
+        {!kiosk && (
+          <a className="home-limits__link" href={routeHref("accuracy")}>
+            Run the Accuracy Test on this laptop <ArrowRight aria-hidden="true" />
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function Team() {
   return (
     <section id="team" className="home-section" aria-labelledby="team-title" data-reveal>
@@ -326,6 +398,8 @@ export function HomePage() {
 
       <Stats />
 
+      <WhyItMatters kiosk={kiosk} />
+
       <section className="home-section" aria-labelledby="features-title" data-reveal>
         <div className="home-section__head">
           <p className="home-eyebrow">Features</p>
@@ -362,6 +436,8 @@ export function HomePage() {
         </ol>
       </section>
 
+      <Results kiosk={kiosk} />
+
       <section className="home-section home-tech" aria-labelledby="tech-title" data-reveal>
         <div className="home-section__head">
           <p className="home-eyebrow">Built with</p>
@@ -382,11 +458,18 @@ export function HomePage() {
       <Team />
 
       <section className="home-cta" aria-labelledby="cta-title" data-reveal>
-        <div>
+        <div className="home-cta__main">
           <h2 id="cta-title" className="home-cta__title">
             Ready to try it?
           </h2>
           <p className="home-cta__text">Allow the camera, raise your hands and sign a word.</p>
+        </div>
+        <div className="home-cta__qr">
+          <QrCode size={112} label="QR code: open SignMate on your phone" />
+          <span>
+            <strong>Try it on your phone</strong>
+            <span className="home-cta__url">signmate-pk.github.io</span>
+          </span>
         </div>
         <div className="home-hero__actions">
           <a className="btn btn--primary home-btn" href={routeHref("translate")}>
@@ -411,6 +494,8 @@ export function HomePage() {
             </a>
             <span aria-hidden="true">·</span>
             <a href={routeHref("translate")}>Open the translator</a>
+            <span aria-hidden="true">·</span>
+            <a href={routeHref("poster")}>Printable poster</a>
             <span aria-hidden="true">·</span>
             <button type="button" className="home-footer__kiosk" onClick={() => document.querySelector<HTMLButtonElement>('[aria-label="Start kiosk mode"]')?.click()}>
               <Monitor aria-hidden="true" /> Kiosk mode

@@ -590,7 +590,7 @@ export function AccuracyPage() {
         </header>
         <PerformanceTargets stress={test.stress} />
         <p className="card__footnote">
-          Measured continuously while SignBridge runs (no extra load). For the exhibition laptop: open the app, use Translate for a few minutes,
+          Measured continuously while SignMate runs (no extra load). For the exhibition laptop: open the app, use Translate for a few minutes,
           run the stress test, then check this table. Leave it running for the memory trend.
         </p>
       </section>

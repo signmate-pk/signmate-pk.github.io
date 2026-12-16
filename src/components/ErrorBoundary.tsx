@@ -32,7 +32,7 @@ export class ErrorBoundary extends Component<Props, State> {
         <AlertTriangle className="crash__icon" aria-hidden="true" />
         <h2>Something went wrong on the {this.props.label}</h2>
         <p className="muted">
-          The rest of SignBridge still works. Details were saved in Settings → Diagnostics.
+          The rest of SignMate still works. Details were saved in Settings → Diagnostics.
         </p>
         <code className="crash__detail">{error.message}</code>
         <div className="row gap-sm">

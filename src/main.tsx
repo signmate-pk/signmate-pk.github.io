@@ -12,6 +12,7 @@ import "./styles/modes.css";
 import "./styles/accuracy.css";
 import "./styles/polish.css";
 import "./styles/home.css";
+import "./styles/poster.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";

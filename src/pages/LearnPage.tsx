@@ -18,7 +18,7 @@ const player = new Player();
 type Phase = "watch" | "checking" | "result";
 
 /**
- * Learn mode for visitors: the avatar shows a word, the visitor copies it, and SignBridge scores the
+ * Learn mode for visitors: the avatar shows a word, the visitor copies it, and SignMate scores the
  * attempt with 0–3 stars, counting streaks. Uses the user's own recordings as the teacher.
  */
 export function LearnPage() {
@@ -138,7 +138,7 @@ export function LearnPage() {
       <header className="learn__head">
         <div>
           <h1>Learn</h1>
-          <p className="muted">Watch the sign, then copy it. SignBridge gives you up to three stars.</p>
+          <p className="muted">Watch the sign, then copy it. SignMate gives you up to three stars.</p>
         </div>
         <div className="learn__stats" aria-label="Your score">
           <span className="learn__stat" title="Stars this session">
