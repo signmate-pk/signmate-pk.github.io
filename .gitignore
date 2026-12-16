@@ -1,58 +1,16 @@
-.venv/
-.env
-web/node_modules/
-web/dist/
-web/public/models/
-web/public/wasm/
-web/public/feature_spec_v2.json
-mobile/.dart_tool/
-mobile/build/
-mobile/android/local.properties
-mobile/ios/Flutter/Generated.xcconfig
-mobile/ios/Pods/
-data/*.csv
-data/*.sqlite3
-data/*.sqlite3-shm
-data/*.sqlite3-wal
-models/*.joblib
-models/model_metadata.json
-models/*.download
-models/pose_landmarker_lite.task
-models/face_landmarker.task
-data/recordings_v2/
-data/*.local.*
-reports/*.txt
-reports/confusion_matrix.csv
-reports/phase1_checks/
-audio_cache/*
-!audio_cache/.gitkeep
+node_modules/
+dist/
+# Copied from node_modules by scripts/setup-assets.mjs
+public/mediapipe/
+public/tfjs/
+public/models/*.download
+public/models/*.bad
+*.log
+.DS_Store
+# Handoff ZIPs made for moving to another laptop
+handoff/
+# Python bytecode from the download scripts
 __pycache__/
-*.pyc
-web/test-results/
-models/asl/model.tflite
-models/**/*.bad
-models/**/*.download
-web/public/litert/
-web/public/asl_islr_spec.json
-fast-track-history.bundle
-apply_fast_track_history.bat
-# Inference Baseline v1: third-party runtimes, models and clips are restored from the release zip
-# (python tools/baseline_v1.py restore --download), never committed.
-baseline/v1-site/litert/
-baseline/v1-site/wasm/
-baseline/v1-site/clips/
-baseline/v1-site/models/*.task
-baseline/v1-site/models/asl/model.tflite
-baseline/out/
-web/dist-shared/
-
-# Web-learned landmarks are data: never committed (the web-learn workflow uploads them as an artifact).
-data/web_learned/
-
-# Stage 2: converted PSL datasets and training output (built on GitHub Actions, never committed)
-data/psl-*/
-out/
-web/public/clips/
-web/public/site_pages.json
-web/public/asl_results.json
-web/public/tour/
+# Personal recordings and reports never belong in the project (keep them in <datasets>/personal/)
+*.signbridge
+!public/starter/*.signbridge

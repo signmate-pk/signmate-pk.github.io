@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <title>SignBridge training tool (development only)</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 1.5rem; background: #0e1116; color: #e6edf3; }
+      #status { display: block; margin: 0.8rem 0; color: #19e3cf; }
+      #log { background: #161b22; padding: 0.8rem; max-height: 70vh; overflow: auto; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Training tool</h1>
+    <p>
+      Trains SignBridge's network on the training store (<code>processed/store</code>), split by signer, and measures the
+      app's own recognizer on people it has never seen. Development only; nothing leaves this computer. Started from the
+      console: <code>__runTraining({...})</code>.
+    </p>
+    <strong id="status">idle</strong>
+    <pre id="log"></pre>
+    <script type="module" src="../src/tools/trainTool.ts"></script>
+  </body>
+</html>

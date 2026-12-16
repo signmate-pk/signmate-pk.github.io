@@ -1,180 +1,233 @@
-# SignMate exhibition kit (master-v3 Stage 6)
+# SignBridge Exhibition Kit
 
-> **PSL version (master v3), kept for history.** SignMate is now ASL only and a website only (master v4, CLAUDE.md
-> section 10). This guide is rewritten for ASL in master-v4 Stage 7; until then, do not follow its PSL, offline-copy
-> or app steps.
+**Breaking the silence, one sign at a time.**
 
-Everything here matches what the app really does on 2026-11-21. The numbers come from the project's
-reports: the "How well it works" page shows the same numbers, each with its dataset, test and date.
+This kit has everything for the exhibition day:
+1. a 2-minute pitch script;
+2. the live demo, step by step, with backup plans;
+3. a simple architecture diagram;
+4. the 8 questions judges are most likely to ask, with clear answers;
+5. a setup checklist for the day.
 
-## 1. Two-minute pitch
+Numbers marked **[from your Accuracy Test]** come from *your* laptop and *your* recordings. Fill them in
+the evening before (Train → Accuracy test). Judges respect measured numbers, and they can ask to see
+the page.
 
-> In Pakistan, most hearing people don't know Pakistan Sign Language, and most Deaf people meet that wall
-> every day: at the doctor, at a shop counter, at school. SignMate is a translator that runs **on your own
-> phone or laptop**. The camera follows **both hands, the shoulders and the face**, entirely on the
-> device; no video leaves it.
->
-> You sign a PSL word, lower your hands, and SignMate suggests the word in English and Urdu. You confirm
-> it, and it speaks. Confirmed words build a sentence. The hearing person types a reply, and SignMate
-> shows it in large text and plays the PSL dictionary video for each word it knows. One tap speaks an
-> emergency phrase.
->
-> We are honest about what it can do. Every PSL answer is a suggestion you confirm. We publish exactly how
-> well it works, on which test, and why no sign is marked "Recognised" yet: that needs a test on new
-> signers and approval by Deaf signers. Every dataset and video is licensed and credited. A separate ASL
-> mode exists, clearly labelled, and is never mixed with PSL.
->
-> SignMate works offline after one visit, in Urdu and English, and it learns from your own confirmations
-> without uploading anything.
+---
 
-## 2. Five-minute technical walkthrough
+## 1. Two-minute pitch script
 
-1. **Camera → landmarks (on the device).** MediaPipe finds 21 points per hand, 33 body points and the face
-   in each frame. Hands are assigned to the signer's left and right by the pose wrists, so left-handed
-   signers and crossed hands work.
-2. **Landmarks → sign.** A sign is cut out when the hands come up and go down (the baseline's segmenter),
-   then resampled to 32 frames in the same 543-point layout the ASL model uses.
-3. **PSL model.** A small 1D-convolution and transformer model (the ISLR 1st-place recipe, made smaller).
-   It reads the hand shapes, positions, motion and hand-to-hand distances, which it computes inside the
-   model, so the browser, Python and phone clients cannot drift apart. It is int8, about 1.9 MB, and runs in
-   LiteRT.js in a Web Worker. It was trained on SignSpeak (Apache-2.0) recordings from laptops and webcams
-   and tested on that dataset's phone recordings, which it never saw.
-4. **Honest output.** Calibrated probabilities. Every PSL sign is Tier B ("Suggested — please confirm"),
-   and nothing is spoken until the person confirms. A "not a sign" class and the confidence thresholds
-   reject unclear input.
-5. **AI helpers** (one switch turns them all off):
-   - a five-second camera check of light, distance and framing;
-   - personal adaptation from your confirmations, stored only in the browser;
-   - the sentence builder, which reorders and punctuates but never adds a word;
-   - an offline helper that answers only from the app's own data.
-6. **Two-way.** Typed replies are matched to the vocabulary and dictionary in English, Urdu or Roman Urdu,
-   and the matching PSL dictionary videos play in order.
-7. **Trust.** Licence ledger (`data/LICENSES.yaml`): nothing is trained or shipped without an entry that
-   allows it. Internet videos are logged before download. YouTube is never downloaded.
+*(About 280 words at a calm speaking pace. Stage directions are in italics.)*
 
-### Diagram
+**[0:00 Hook]**
+*Sign HELLO to the camera. The word appears and SignBridge says it out loud.*
+"I just said hello without making a sound, and the computer understood me."
 
+**[0:10 Problem]**
+"Around 70 million Deaf people worldwide use sign language. Most hearing people don't know it. At a
+doctor's office, a shop, or in an emergency, that gap can be serious. Human interpreters are rare and
+expensive, and most apps need the internet or only know the alphabet."
+
+**[0:30 Solution]**
+"SignBridge is a two-way translator that runs on an ordinary laptop with its webcam, completely
+offline."
+*Sign ME, GO, SCHOOL, TOMORROW, then hold both open palms toward the camera.*
+"It reads whole signs as I make them, builds the sentence, and turns it into natural English: 'I will
+go to school tomorrow.'"
+*Type "Thank you, see you tomorrow" on Text → Sign.*
+"It works the other way too. A hearing person types or speaks, and a 3D avatar signs it back, using
+real recorded signs."
+
+**[1:05 How it works]**
+"The camera never sees 'pixels' as signs. Google's MediaPipe finds 21 points on each hand plus the
+body. We turn those into 133 numbers per moment, measured from the chest, so it works for any skin tone,
+background or distance. Two recognizers vote:
+- a few-shot matcher that learns a new word from just 3 to 5 examples;
+- a neural network we train right here in the browser.
+
+If neither is sure, it shows a question mark instead of guessing."
+
+**[1:35 Proof]**
+*Press P for the performance panel, or open the Accuracy Test.*
+"It tracks at 30 frames a second and recognizes a sign in about 8 milliseconds. On our own test, which
+checks every recording as if it were new, it is **[from your Accuracy Test: XX %]** accurate on
+**[N]** words. This page also tells us which signs look alike, so we know what to re-record."
+
+**[1:50 Close]**
+"There's an emergency button, a learning game for visitors, and a split-screen conversation mode.
+SignBridge: breaking the silence, one sign at a time. Want to try it?"
+
+---
+
+## 2. Live demo, step by step
+
+**Before visitors arrive**
+- Open SignBridge (`npm run preview`, then <http://localhost:5180>). Go to **Translate** and check that
+  the status pill says *GPU · 30 fps* (or close to it).
+- Press **P**: FPS should be about 30, and "Sign end → word" should be under 300 ms after a few signs.
+- Sign your 5 demo words once each (warm-up). Have the demo sentence ready: **ME GO SCHOOL TOMORROW**.
+
+| # | Show | Do | What the audience sees |
+|---|---|---|---|
+| 1 | Tracking | Stand ~1.5 m from the camera, raise both hands | Colored skeletons on both hands (teal = right, purple = left). "Live tracking" shows both hands and the body. |
+| 2 | Sign → Text | Sign **ME GO SCHOOL TOMORROW**, then both open palms | Each word pops into the sentence bar. The English sentence is shown, spoken, and moved to the transcript. |
+| 3 | "?" honesty | Scratch your head or wave randomly | "?" instead of a wrong word. |
+| 4 | Text → Sign | Text → Sign, type *Thank you, see you tomorrow* | The avatar signs word by word with the word highlighted; unknown words are fingerspelled. Try 0.5× speed. |
+| 5 | Conversation | Conversation, sign a sentence; a judge types a reply | A two-way chat. The reply is shown big for the signer; **Show in signs** plays it on the avatar. |
+| 6 | Learn | Learn, let a visitor copy the avatar | Up to 3 stars and a streak counter. |
+| 7 | Emergency | Red **Emergency** button → DOCTOR | A full-screen red "Please call a doctor", spoken aloud. |
+| 8 | Engineering | Press **P**; open Train → Accuracy test | Live FPS, tracking, recognition and latency numbers; accuracy per word, confused pairs, all targets measured. |
+
+**Kiosk mode** (when you step away): **Ctrl + Shift + K**. Visitors see an attract screen. After 60 s
+without anyone it resets itself. To leave, hold the top-right button for 2 s.
+
+**If something goes wrong**
+
+| Problem | Quick fix |
+|---|---|
+| A word is not recognized | Sign it a little slower and bigger, facing the camera; the guidance banner says what is wrong. |
+| Many "?" | Better light on your hands (not behind you); step back so the shoulders are in view. |
+| FPS low | Plug in the charger (battery saver slows the GPU), close other apps, keep Camera quality on Auto. |
+| Camera stops | Unplug and replug: SignBridge reconnects by itself. |
+| Anything strange | Reload the page (F5). Everything is saved in the browser; nothing is lost. |
+
+---
+
+## 3. Architecture
+
+A printable version is in [`architecture.svg`](architecture.svg).
+
+```mermaid
+flowchart LR
+  subgraph Browser["Chrome on the laptop (100% offline)"]
+    direction LR
+    CAM[Webcam] --> MP["MediaPipe<br/>2 hands + upper body<br/>(GPU)"]
+    MP --> TF["Tracking frame<br/>left/right, smoothing,<br/>guidance"]
+    TF --> SEG["Segmenter<br/>finds start & end<br/>of each sign"]
+    SEG --> W
+    subgraph W["Web Worker (never blocks the camera)"]
+      FE["Features<br/>32 × 133, body-relative"] --> KNN["Few-shot<br/>k-NN + DTW"]
+      FE --> NN["Neural network<br/>TensorFlow.js"]
+      KNN --> CMB["Combine + confidence<br/>+ stability → word or ?"]
+      NN --> CMB
+    end
+    CMB --> SB["Sentence builder<br/>gloss → English"]
+    SB --> OUT["Text · Speech · Urdu"]
+    TXT["Typed / spoken text"] --> TOK["Tokenizer<br/>phrases, synonyms,<br/>fingerspelling"]
+    TOK --> AV["3D avatar<br/>(Three.js) replays<br/>recorded signs"]
+    DB[("IndexedDB<br/>words · samples · model")]
+    DB --- W
+    DB --- AV
+  end
 ```
-camera ──► MediaPipe (hands + pose + face, on device)
-       ──► both hands assigned left/right (pose wrists)
-       ──► sign cut out (hands up → hands down) ──► 32 frames × 543 points
-       ──► PSL model in a Web Worker (features inside the model)
-       ──► calibrated top-5 + "not a sign"
-       ──► Tier B suggestion ──► person confirms
-       ──► English / Urdu word ──► sentence builder ──► speech
-reply (typed or spoken) ──► known words ──► PSL dictionary videos, in order
-```
 
-## 3. Tri-fold poster text
+In one sentence: the camera's picture becomes hand and body **points**. Points become **features**
+measured from the chest, features become a **word** (two recognizers vote), and words become an
+**English sentence**. The reverse direction replays **recorded signs** on an avatar.
 
-**Left panel: the problem.**
-- Over 5 % of the world's population, 430 million people, need help for disabling hearing loss, and nearly
-  80 % of them live in low- and middle-income countries (WHO, 2025).
-- In Pakistan, fewer than 5 % of deaf school-age children attend school (Deaf Reach, reported by the
-  Express Tribune, 2024).
-- Most hearing people cannot sign.
+---
 
-**Middle panel: what SignMate does.**
-- Sign a PSL word, see it in English and Urdu, confirm it, hear it.
-- Write back: big text plus PSL dictionary videos.
-- Quick and emergency phrases, one tap.
-- Runs on your phone or laptop and works offline. No video leaves the device.
+## 4. The 8 questions judges are most likely to ask
 
-**Right panel: honest AI.**
-- Every number measured and published, with its test and date.
-- Every PSL answer is a suggestion until Deaf signers validate the signs.
-- A licence ledger for every dataset and video.
-- ASL is a separate, labelled mode, never mixed with PSL.
+**1. How does SignBridge actually understand a sign?**
+It never looks at the video as pictures. Google's MediaPipe finds 21 points on each hand and the
+shoulders, face and arms, 30 times a second. We convert each moment into 133 numbers:
+- where each hand is relative to the chest and face, measured in shoulder widths;
+- the hand shape and finger bends;
+- the palm direction and speed.
 
-## 4. Twenty likely judge questions, honest answers
+A sign becomes a short "movie" of these numbers (32 moments). The segmenter cuts the signs
+automatically: a sign starts when the hands rise and ends when they pause or drop, so nobody presses a
+button.
 
-1. **How accurate is it?** On phone recordings the model never saw, it got the PSL word right the share
-   of times shown on "How well it works". That test is "weaker": the dataset has no signer names, so the
-   same people may appear in training and test.
-2. **Why is nothing "Recognised" (Tier A)?** Tier A needs a test on signers the model has never seen and a
-   Deaf validator's approval. Neither is possible with this data yet, so we don't claim it.
-3. **How many signs does it know?** The PSL camera knows the words listed on "How well it works". The
-   vocabulary has 64 phrases. The dictionary page shows 788 dictionary signs, which the camera does not
-   recognise.
-4. **Does it understand sentences?** It recognises one sign at a time, with a pause between signs.
-   Confirmed signs then become a sentence by simple rules. Continuous signing is future work.
-5. **Is my video uploaded?** No. Recognition runs in the browser; only landmark numbers are used, and
-   nothing is stored unless you choose.
-6. **Does it work without internet?** Yes, after the first visit and "Save for offline use". The
-   dictionary videos not stored with the site need internet.
-7. **Why did you train on hands only?** The licensed PSL dataset we could train on contains hand
-   landmarks only. The face and body are still tracked and will be used when licensed data with them exists.
-8. **What about left-handed signers?** Training mirrors signs, and the shipped model averages a sign with
-   its mirror image. The measured left/right gap is on "How well it works".
-9. **Two-handed signs?** Both hands are tracked at all times, and two-handed accuracy is reported
-   separately.
-10. **Where does the data come from?** SignSpeak (Apache-2.0) for training, and the SLT community
-    dictionary (CC BY 4.0) for videos and an independent check. Both are listed on "Credits and licences".
-11. **Did you scrape the internet?** No. Every video source is checked and logged in the licence ledger
-    before download. Of 33 web videos found, none was PSL, and none was used.
-12. **Why an ASL mode?** It is a measured, ready-made model (85.3 % top-1 in the browser on ASL signers it
-    never saw), shown as a separate language. ASL labels never go into PSL.
-13. **How does it learn without training by users?** The model ships ready to use. It also adjusts lightly
-    to your confirmations, stored only in your browser. Nobody has to record or label anything.
-14. **Can the AI make up signs?** No. It never generates sign descriptions or videos. If no licensed video
-    exists, it says so.
-15. **What did Deaf people contribute?** The datasets were recorded with PSL signers. We have no Deaf
-    validator yet; permission and validation requests are drafted. Until then the app says "not yet
-    validated".
-16. **What happens when it's unsure?** It says "Not sure", offers choices, or asks you to try again. It
-    never speaks a guess.
-17. **How fast is it?** See the speed table on "How well it works"; each entry names its device.
-18. **What does it cost?** Nothing. It runs on GitHub Pages and on your device.
-19. **Biggest limitation?** No test on new signers or Deaf validation yet, a limited vocabulary, and no
-    finger-spelling in this release.
-20. **What's next?** Deaf validators, finger-spelling from the licensed Urdu-alphabet data (UAlpha40),
-    continuous signing, and data with face and body points.
+**2. Why two recognizers instead of one neural network?**
+A neural network needs many examples per word, and a classroom has no big dataset. Our first
+recognizer is a few-shot matcher: it compares the new sign with every recording using Dynamic Time
+Warping, which lines up a fast and a slow version of the same sign. It works after just 3–5
+recordings. The second is a small neural network (temporal convolutions with attention) trained in the
+browser with augmentation: mirroring, scaling, rotation, noise and time-stretching. As it proves itself
+on held-out samples, its vote counts more. Both must also agree across three slightly different cuts of
+the sign, or the app shows "?".
 
-## 5. Limitations slide
+**3. How accurate is it, and how do you know?**
+**[from your Accuracy Test: XX %]** on **[N]** words, measured with leave-one-out testing. Every
+recording is tested as if it were new: it is removed from the matcher, and the network only votes on
+recordings it never trained on. Testing on training data would always look perfect, so we don't do that.
+The same test checks left-handed versions **[YY %]**, and lists the most confused pairs, e.g.
+**[pair]**, which tells us exactly what to re-record. When unsure it shows "?": better no answer than a
+wrong one.
 
-- PSL signs are all **Tier B**: suggestions, not validated by Deaf signers.
-- PSL accuracy is measured on new **recordings**, not new **signers**: the dataset has no signer names.
-- One sign at a time; no finger-spelling yet.
-- The PSL model reads the hands only (the licensed dataset has no face or body points).
-- Replies are a word-by-word aid with dictionary videos, not signed translation.
-- The dataset's phone recordings of "toothbrush" and "toothpaste" disagree with its other recordings; the
-  report says how this was handled.
+**4. Will it work for anyone: different skin tones, clothes, backgrounds, left-handed signers?**
+Yes, because it uses points, not pixels. Skin tone, clothing and background don't change the hand's
+joint positions. Everything is measured from the person's own chest in shoulder widths, so distance
+and height don't matter either. For left-handed signers, every sign is also matched mirrored; the
+Accuracy Test measures this. **[If you imported the asl-signs dataset:]** "Our templates come from
+many Deaf signers in Google's asl-signs dataset, not just from us, and the Accuracy Test measures how
+well it works across different people." The honest limit: words that only we recorded have learned
+our style, so a very different signing style needs a few extra recordings from more people.
 
-## 6. Social impact, with sources
+**5. How is it fast enough on a normal laptop?**
+We measured every target on the Accuracy Test page:
+- tracking at about 30 FPS on the GPU;
+- **8 ms** per recognition window on a 500-word library (target < 20 ms);
+- the word appears **under 300 ms** after the sign ends.
 
-- **430 million people** (over 5 % of the world's population) need rehabilitation for disabling hearing
-  loss, including 34 million children. By 2050 this may pass 700 million. Nearly 80 % live in low- and
-  middle-income countries. Source: WHO fact sheet "Deafness and hearing loss", 26 February 2025,
-  https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss
-- **Fewer than 5 % of deaf school-age children in Pakistan attend school.** Source: Express Tribune,
-  2 December 2024, reporting Deaf Reach, https://tribune.com.pk/story/2513179/entertainment
-- **About 70 million deaf people worldwide; 80 % have no access to education** (World Federation of the
-  Deaf, as reported in the same article).
-- **Pakistan's own numbers vary widely.**
-  - The 1998 census counted 244,254 people as "deaf and dumb" (Pakistan Bureau of Statistics yearbook,
-    https://www.pbs.gov.pk/sites/default/files/other/yearbooks//yearbook2014/19.12.pdf).
-  - An audiology society estimates 9 million people with some hearing loss (Daily Times,
-    https://dailytimes.com.pk/345922/hearing-the-deaf/).
-  - Geo.tv cites over four million deaf people, attributed to the Pakistan Bureau of Statistics
-    (https://www.geo.tv/latest/565533-making-signs-of-pakistans-struggling-deaf-community-heard).
-  - Say this honestly: the counts disagree, and the census is old.
+Two tricks made the difference. The matcher keeps only its 48 best candidates with a tiny heap and
+stops a comparison early when it can't win, which made it 2.6× faster. And classification starts as
+soon as the hands go still, so the word is ready when the end is confirmed. Heavy work runs in a
+background worker, so the camera never stutters. If the laptop slows down, it lowers the camera
+resolution instead of lagging.
 
-## 7. Backup plan (bad light, no Wi-Fi, dead laptop)
+**6. Does it need the internet? What about privacy?**
+No internet at all after setup: the models and code are on the laptop, and exhibition Wi-Fi doesn't
+matter. No video is ever stored or sent anywhere. We store only the landmark points of the recordings
+in the browser, and they can be exported as one backup file. (Only optional speech *input* uses
+Chrome's online service; typing always works.)
 
-- **No Wi-Fi:** press "Save for offline use" at home the day before; the whole site then works offline.
-  The offline copy (Start SignMate.bat) also runs from a USB stick.
-- **Bad light:** the camera check will say so. Stand facing the window or a lamp; avoid a bright window
-  behind you.
-- **Dead laptop:** open the site on a phone (it works in the phone browser), or show your recorded demo
-  video ([ME]: record one with your phone the day before).
-- **Model won't load:** the vocabulary, dictionary videos, reply panel and quick phrases still work without
-  the camera.
+**7. How does Text → Sign work, and why an avatar instead of videos?**
+The typed sentence is tokenized:
+- phrases like "thank you" become one sign;
+- synonyms map to a sign ("hi" → HELLO);
+- word forms are reduced ("going" → GO);
+- grammar words ASL doesn't sign are dropped;
+- unknown words are fingerspelled.
 
-## 8. Checklist for the day
+The avatar then replays the real recorded hand movements of each sign, blending smoothly between them.
+An avatar works for any new word the moment it's recorded, needs no video files, and has adjustable
+speed (0.5×–2×), which helps learners.
 
-- [ ] Laptop charged, charger packed; phone charged as a second screen.
-- [ ] Site opened once and "Save for offline use" pressed (on the laptop and the phone).
-- [ ] Offline copy on a USB stick.
-- [ ] Try three signs at the stand: hello, thank you, water.
-- [ ] "How well it works" open in a second tab for questions about accuracy.
-- [ ] [ME] A 1-minute demo video recorded with your phone, kept on the laptop and the phone.
+**8. What are the limitations, and what would you do next?**
+- It is a strong word-level translator, not yet a full ASL grammar engine. ASL uses facial expressions
+  and space for grammar; we use the face only as a position reference.
+- The vocabulary is what we recorded.
+
+Next steps:
+- recordings from many Deaf signers to make it person-independent;
+- facial-expression features for questions and negation;
+- sign-order grammar for ASL output;
+- Pakistan Sign Language: the system is language-independent, it just needs recordings.
+
+---
+
+## 5. Exhibition-day checklist
+
+**The day before**
+- [ ] `npm run build` on a computer with internet. Copy the whole `SignBridge` folder to the exhibition
+      laptop (or build there).
+- [ ] Import your latest `.signbridge` backup on the exhibition laptop. Keep a copy on a USB stick.
+- [ ] Recommended: import the asl-signs dataset too (README → *Training with the asl-signs dataset*),
+      so recognition has learned from many signers.
+- [ ] Train → **Retrain**, then **Accuracy test**. Re-record the top confused pairs. Write the numbers
+      into the pitch above.
+- [ ] Settings: Camera quality **Auto**, Speak finished sentences **on**, the voice you like, Large
+      text **on** for a projector.
+- [ ] Practise the pitch twice with a timer (2 minutes).
+
+**On the day**
+- [ ] Charger plugged in. Battery saver **off**. Windows power mode **Best performance**.
+- [ ] Wi-Fi off (it proves the offline claim, and nothing can interrupt).
+- [ ] Light **in front** of the signer, not behind. Plain background is nice but not required.
+- [ ] `npm run preview` → <http://localhost:5180>. Allow the camera.
+- [ ] Use Translate for a minute, then check Accuracy test → **Performance targets** (all green), and
+      run the **Stress test**.
+- [ ] Kiosk mode (**Ctrl + Shift + K**) whenever you leave the table.

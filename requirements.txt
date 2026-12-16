@@ -1,9 +1,0 @@
-# SignMate's Python tools and tests (Python 3.10-3.14). The website itself needs no Python: these are for the
-# tests, the licence ledger, the model checks and the data tools.
-# MediaPipe also installs opencv-contrib-python (cv2), which the data tools use.
-mediapipe>=0.10.21
-numpy>=1.26
-# ai-edge-litert is Google's TFLite runtime: the Python side of the ASL model checks (ml_engine/asl_islr.py).
-ai-edge-litert>=2.3
-# PyYAML reads the licence ledger data/LICENSES.yaml (tools/check_licenses.py, data_engine/ledger.py).
-PyYAML>=6.0

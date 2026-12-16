@@ -1,0 +1,6886 @@
+{
+ "format": "signbridge-vocabulary",
+ "version": 2,
+ "language": "ASL",
+ "languageName": "American Sign Language",
+ "note": "oneOrTwoHanded is the usual handedness of the ASL citation form and only a starting hint: SignBridge measures it from your recordings. samplesCount and trained are filled in by the app. basic marks the Basic ASL set (words with training data, numbers 1–10, letters A–Z) and lists where its data comes from (dataSources). A word is only recognized once it has samples or a trained model: the basic flag alone never makes it recognizable.",
+ "counts": {
+  "dailyWords": 510,
+  "letters": 26,
+  "numbers": 11,
+  "total": 547,
+  "basic": 211,
+  "basicWords": 175,
+  "basicFromRerun": 137
+ },
+ "dataSources": {
+  "asl-signs-rerun": {
+   "name": "asl-signs Rerun Set (Kaggle sohier/461054610546105)",
+   "licence": "CC0-1.0",
+   "shippable": true
+  },
+  "mendeley-asl-alphabet": {
+   "name": "ASL alphabet pictures (Mendeley Data, DOI 10.17632/97yd3b5f5h.1), by Elisa Cabana Garceran del Vall",
+   "licence": "CC-BY-4.0",
+   "shippable": true
+  },
+  "wlasl": {
+   "name": "WLASL videos (Kaggle risangbaskoro/wlasl-processed)",
+   "licence": "C-UDA-1.0 (non-commercial)",
+   "shippable": false
+  },
+  "own-recording": {
+   "name": "Your own recordings (Training Studio)",
+   "licence": "yours",
+   "shippable": false
+  }
+ },
+ "categories": [
+  "Greetings",
+  "Family",
+  "People",
+  "Food & Drink",
+  "Emotions",
+  "Questions",
+  "Time & Days",
+  "Places",
+  "Actions/Verbs",
+  "School",
+  "Health & Emergency",
+  "Home",
+  "Colors",
+  "Weather",
+  "Animals",
+  "Transport",
+  "Common Phrases",
+  "Alphabet",
+  "Numbers"
+ ],
+ "entries": [
+  {
+   "id": "hello",
+   "word": "hello",
+   "category": "Greetings",
+   "synonyms": [
+    "hi",
+    "hey",
+    "greetings"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "goodbye",
+   "word": "goodbye",
+   "category": "Greetings",
+   "synonyms": [
+    "bye",
+    "farewell"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "good-morning",
+   "word": "good morning",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "good-afternoon",
+   "word": "good afternoon",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "good-evening",
+   "word": "good evening",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "good-night",
+   "word": "good night",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "welcome",
+   "word": "welcome",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "thank-you",
+   "word": "thank you",
+   "category": "Greetings",
+   "synonyms": [
+    "thanks",
+    "thank"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "please",
+   "word": "please",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "sorry",
+   "word": "sorry",
+   "category": "Greetings",
+   "synonyms": [
+    "apologize",
+    "apology"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "excuse-me",
+   "word": "excuse me",
+   "category": "Greetings",
+   "synonyms": [
+    "pardon"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "nice-to-meet-you",
+   "word": "nice to meet you",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "see-you-later",
+   "word": "see you later",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "see-you-tomorrow",
+   "word": "see you tomorrow",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "how-are-you",
+   "word": "how are you",
+   "category": "Greetings",
+   "synonyms": [
+    "how are you doing",
+    "how's it going"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "youre-welcome",
+   "word": "you're welcome",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "congratulations",
+   "word": "congratulations",
+   "category": "Greetings",
+   "synonyms": [
+    "congrats"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "happy-birthday",
+   "word": "happy birthday",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "take-care",
+   "word": "take care",
+   "category": "Greetings",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "whats-up",
+   "word": "what's up",
+   "category": "Greetings",
+   "synonyms": [
+    "whats up",
+    "sup"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "mother",
+   "word": "mother",
+   "category": "Family",
+   "synonyms": [
+    "mom",
+    "mum",
+    "mama",
+    "mommy"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "father",
+   "word": "father",
+   "category": "Family",
+   "synonyms": [
+    "dad",
+    "papa",
+    "daddy"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "parents",
+   "word": "parents",
+   "category": "Family",
+   "synonyms": [
+    "parent"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "brother",
+   "word": "brother",
+   "category": "Family",
+   "synonyms": [
+    "brothers"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "sister",
+   "word": "sister",
+   "category": "Family",
+   "synonyms": [
+    "sisters"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "son",
+   "word": "son",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "daughter",
+   "word": "daughter",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "baby",
+   "word": "baby",
+   "category": "Family",
+   "synonyms": [
+    "babies",
+    "infant"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "child",
+   "word": "child",
+   "category": "Family",
+   "synonyms": [
+    "kid"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "children",
+   "word": "children",
+   "category": "Family",
+   "synonyms": [
+    "kids"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "grandmother",
+   "word": "grandmother",
+   "category": "Family",
+   "synonyms": [
+    "grandma",
+    "granny"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "grandfather",
+   "word": "grandfather",
+   "category": "Family",
+   "synonyms": [
+    "grandpa"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "uncle",
+   "word": "uncle",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "aunt",
+   "word": "aunt",
+   "category": "Family",
+   "synonyms": [
+    "auntie"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "cousin",
+   "word": "cousin",
+   "category": "Family",
+   "synonyms": [
+    "cousins"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "nephew",
+   "word": "nephew",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "niece",
+   "word": "niece",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "husband",
+   "word": "husband",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "wife",
+   "word": "wife",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "family",
+   "word": "family",
+   "category": "Family",
+   "synonyms": [
+    "families"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "married",
+   "word": "married",
+   "category": "Family",
+   "synonyms": [
+    "marry",
+    "marriage"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "divorced",
+   "word": "divorced",
+   "category": "Family",
+   "synonyms": [
+    "divorce"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "twins",
+   "word": "twins",
+   "category": "Family",
+   "synonyms": [
+    "twin"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pregnant",
+   "word": "pregnant",
+   "category": "Family",
+   "synonyms": [
+    "pregnancy"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "born",
+   "word": "born",
+   "category": "Family",
+   "synonyms": [
+    "birth"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "adopt",
+   "word": "adopt",
+   "category": "Family",
+   "synonyms": [
+    "adopted",
+    "adoption"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "together",
+   "word": "together",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "relative",
+   "word": "relative",
+   "category": "Family",
+   "synonyms": [
+    "relatives"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "boyfriend",
+   "word": "boyfriend",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "girlfriend",
+   "word": "girlfriend",
+   "category": "Family",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "person",
+   "word": "person",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "people",
+   "word": "people",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "man",
+   "word": "man",
+   "category": "People",
+   "synonyms": [
+    "men"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "woman",
+   "word": "woman",
+   "category": "People",
+   "synonyms": [
+    "women",
+    "lady"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "boy",
+   "word": "boy",
+   "category": "People",
+   "synonyms": [
+    "boys"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "girl",
+   "word": "girl",
+   "category": "People",
+   "synonyms": [
+    "girls"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "friend",
+   "word": "friend",
+   "category": "People",
+   "synonyms": [
+    "friends"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "teacher",
+   "word": "teacher",
+   "category": "People",
+   "synonyms": [
+    "teachers"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "student",
+   "word": "student",
+   "category": "People",
+   "synonyms": [
+    "students",
+    "pupil"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "doctor",
+   "word": "doctor",
+   "category": "People",
+   "synonyms": [
+    "doctors",
+    "physician"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "nurse",
+   "word": "nurse",
+   "category": "People",
+   "synonyms": [
+    "nurses"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "police",
+   "word": "police",
+   "category": "People",
+   "synonyms": [
+    "police officer",
+    "cop"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "firefighter",
+   "word": "firefighter",
+   "category": "People",
+   "synonyms": [
+    "fireman"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "deaf",
+   "word": "deaf",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "hearing",
+   "word": "hearing",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "interpreter",
+   "word": "interpreter",
+   "category": "People",
+   "synonyms": [
+    "translator"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "neighbor",
+   "word": "neighbor",
+   "category": "People",
+   "synonyms": [
+    "neighbour",
+    "neighbors"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "boss",
+   "word": "boss",
+   "category": "People",
+   "synonyms": [
+    "manager"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "worker",
+   "word": "worker",
+   "category": "People",
+   "synonyms": [
+    "workers",
+    "employee"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "farmer",
+   "word": "farmer",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "chef",
+   "word": "chef",
+   "category": "People",
+   "synonyms": [
+    "cook"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "driver",
+   "word": "driver",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "artist",
+   "word": "artist",
+   "category": "People",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "me",
+   "word": "me",
+   "category": "People",
+   "synonyms": [
+    "i",
+    "myself"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "you",
+   "word": "you",
+   "category": "People",
+   "synonyms": [
+    "yourself"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "he",
+   "word": "he",
+   "category": "People",
+   "synonyms": [
+    "she",
+    "him",
+    "her",
+    "it"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "we",
+   "word": "we",
+   "category": "People",
+   "synonyms": [
+    "us"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "they",
+   "word": "they",
+   "category": "People",
+   "synonyms": [
+    "them"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "everyone",
+   "word": "everyone",
+   "category": "People",
+   "synonyms": [
+    "everybody"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "someone",
+   "word": "someone",
+   "category": "People",
+   "synonyms": [
+    "somebody"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "food",
+   "word": "food",
+   "category": "Food & Drink",
+   "synonyms": [
+    "meal"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "water",
+   "word": "water",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "milk",
+   "word": "milk",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "tea",
+   "word": "tea",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "coffee",
+   "word": "coffee",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "juice",
+   "word": "juice",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bread",
+   "word": "bread",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "rice",
+   "word": "rice",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "egg",
+   "word": "egg",
+   "category": "Food & Drink",
+   "synonyms": [
+    "eggs"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "meat",
+   "word": "meat",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "chicken",
+   "word": "chicken",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fish",
+   "word": "fish",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "apple",
+   "word": "apple",
+   "category": "Food & Drink",
+   "synonyms": [
+    "apples"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "banana",
+   "word": "banana",
+   "category": "Food & Drink",
+   "synonyms": [
+    "bananas"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "grapes",
+   "word": "grapes",
+   "category": "Food & Drink",
+   "synonyms": [
+    "grape"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "strawberry",
+   "word": "strawberry",
+   "category": "Food & Drink",
+   "synonyms": [
+    "strawberries"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sugar",
+   "word": "sugar",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "salt",
+   "word": "salt",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pepper",
+   "word": "pepper",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "soup",
+   "word": "soup",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "salad",
+   "word": "salad",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pizza",
+   "word": "pizza",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "sandwich",
+   "word": "sandwich",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cake",
+   "word": "cake",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cookie",
+   "word": "cookie",
+   "category": "Food & Drink",
+   "synonyms": [
+    "cookies",
+    "biscuit"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "candy",
+   "word": "candy",
+   "category": "Food & Drink",
+   "synonyms": [
+    "sweets"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "ice-cream",
+   "word": "ice cream",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "chocolate",
+   "word": "chocolate",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "cheese",
+   "word": "cheese",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "butter",
+   "word": "butter",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "potato",
+   "word": "potato",
+   "category": "Food & Drink",
+   "synonyms": [
+    "potatoes"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "vegetables",
+   "word": "vegetables",
+   "category": "Food & Drink",
+   "synonyms": [
+    "vegetable",
+    "veggies"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fruit",
+   "word": "fruit",
+   "category": "Food & Drink",
+   "synonyms": [
+    "fruits"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "breakfast",
+   "word": "breakfast",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "lunch",
+   "word": "lunch",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "dinner",
+   "word": "dinner",
+   "category": "Food & Drink",
+   "synonyms": [
+    "supper"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "hungry",
+   "word": "hungry",
+   "category": "Food & Drink",
+   "synonyms": [
+    "hunger"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "thirsty",
+   "word": "thirsty",
+   "category": "Food & Drink",
+   "synonyms": [
+    "thirst"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "drink",
+   "word": "drink",
+   "category": "Food & Drink",
+   "synonyms": [
+    "drinking",
+    "drank",
+    "beverage"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "cup",
+   "word": "cup",
+   "category": "Food & Drink",
+   "synonyms": [
+    "glass of water",
+    "mug"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "plate",
+   "word": "plate",
+   "category": "Food & Drink",
+   "synonyms": [
+    "dish"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "spoon",
+   "word": "spoon",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fork",
+   "word": "fork",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "knife",
+   "word": "knife",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "delicious",
+   "word": "delicious",
+   "category": "Food & Drink",
+   "synonyms": [
+    "tasty",
+    "yummy"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sweet",
+   "word": "sweet",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sour",
+   "word": "sour",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "full",
+   "word": "full",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "more",
+   "word": "more",
+   "category": "Food & Drink",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "snack",
+   "word": "snack",
+   "category": "Food & Drink",
+   "synonyms": [
+    "snacks"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "taste",
+   "word": "taste",
+   "category": "Food & Drink",
+   "synonyms": [
+    "tasted",
+    "tasting"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "happy",
+   "word": "happy",
+   "category": "Emotions",
+   "synonyms": [
+    "glad",
+    "joy",
+    "joyful"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "sad",
+   "word": "sad",
+   "category": "Emotions",
+   "synonyms": [
+    "unhappy"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "angry",
+   "word": "angry",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "mad",
+   "word": "mad",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "scared",
+   "word": "scared",
+   "category": "Emotions",
+   "synonyms": [
+    "afraid",
+    "frightened",
+    "fear"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "tired",
+   "word": "tired",
+   "category": "Emotions",
+   "synonyms": [
+    "exhausted"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "excited",
+   "word": "excited",
+   "category": "Emotions",
+   "synonyms": [
+    "exciting",
+    "excitement"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "love",
+   "word": "love",
+   "category": "Emotions",
+   "synonyms": [
+    "loved",
+    "loving"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "like",
+   "word": "like",
+   "category": "Emotions",
+   "synonyms": [
+    "liked",
+    "likes"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "hate",
+   "word": "hate",
+   "category": "Emotions",
+   "synonyms": [
+    "hated"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "worried",
+   "word": "worried",
+   "category": "Emotions",
+   "synonyms": [
+    "worry",
+    "anxious"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "surprised",
+   "word": "surprised",
+   "category": "Emotions",
+   "synonyms": [
+    "surprise",
+    "shocked"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bored",
+   "word": "bored",
+   "category": "Emotions",
+   "synonyms": [
+    "boring"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "confused",
+   "word": "confused",
+   "category": "Emotions",
+   "synonyms": [
+    "confusing"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "proud",
+   "word": "proud",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "shy",
+   "word": "shy",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "calm",
+   "word": "calm",
+   "category": "Emotions",
+   "synonyms": [
+    "relaxed"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "nervous",
+   "word": "nervous",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "lonely",
+   "word": "lonely",
+   "category": "Emotions",
+   "synonyms": [
+    "alone"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "jealous",
+   "word": "jealous",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "embarrassed",
+   "word": "embarrassed",
+   "category": "Emotions",
+   "synonyms": [
+    "embarrassing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "frustrated",
+   "word": "frustrated",
+   "category": "Emotions",
+   "synonyms": [
+    "frustrating"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "upset",
+   "word": "upset",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "disappointed",
+   "word": "disappointed",
+   "category": "Emotions",
+   "synonyms": [
+    "disappointing"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "hope",
+   "word": "hope",
+   "category": "Emotions",
+   "synonyms": [
+    "hoping",
+    "hoped"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "feel",
+   "word": "feel",
+   "category": "Emotions",
+   "synonyms": [
+    "feeling",
+    "feelings"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "laugh",
+   "word": "laugh",
+   "category": "Emotions",
+   "synonyms": [
+    "laughing",
+    "laughed"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cry",
+   "word": "cry",
+   "category": "Emotions",
+   "synonyms": [
+    "crying",
+    "cried",
+    "tears"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "smile",
+   "word": "smile",
+   "category": "Emotions",
+   "synonyms": [
+    "smiling",
+    "smiled"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "stressed",
+   "word": "stressed",
+   "category": "Emotions",
+   "synonyms": [
+    "stress"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fine",
+   "word": "fine",
+   "category": "Emotions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "what",
+   "word": "what",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "where",
+   "word": "where",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "who",
+   "word": "who",
+   "category": "Questions",
+   "synonyms": [
+    "whom"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "why",
+   "word": "why",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "how",
+   "word": "how",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "when",
+   "word": "when",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "which",
+   "word": "which",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "how-many",
+   "word": "how many",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "how-much",
+   "word": "how much",
+   "category": "Questions",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "question",
+   "word": "question",
+   "category": "Questions",
+   "synonyms": [
+    "questions"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "time",
+   "word": "time",
+   "category": "Time & Days",
+   "synonyms": [
+    "what time"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "day",
+   "word": "day",
+   "category": "Time & Days",
+   "synonyms": [
+    "days"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "night",
+   "word": "night",
+   "category": "Time & Days",
+   "synonyms": [
+    "evening",
+    "nights"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "morning",
+   "word": "morning",
+   "category": "Time & Days",
+   "synonyms": [
+    "mornings"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "afternoon",
+   "word": "afternoon",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "today",
+   "word": "today",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "tomorrow",
+   "word": "tomorrow",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "yesterday",
+   "word": "yesterday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "now",
+   "word": "now",
+   "category": "Time & Days",
+   "synonyms": [
+    "currently"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "later",
+   "word": "later",
+   "category": "Time & Days",
+   "synonyms": [
+    "afterwards"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "soon",
+   "word": "soon",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "before",
+   "word": "before",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "after",
+   "word": "after",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "week",
+   "word": "week",
+   "category": "Time & Days",
+   "synonyms": [
+    "weeks"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "month",
+   "word": "month",
+   "category": "Time & Days",
+   "synonyms": [
+    "months"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "year",
+   "word": "year",
+   "category": "Time & Days",
+   "synonyms": [
+    "years"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "hour",
+   "word": "hour",
+   "category": "Time & Days",
+   "synonyms": [
+    "hours"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "minute",
+   "word": "minute",
+   "category": "Time & Days",
+   "synonyms": [
+    "minutes"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "always",
+   "word": "always",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "never",
+   "word": "never",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sometimes",
+   "word": "sometimes",
+   "category": "Time & Days",
+   "synonyms": [
+    "occasionally"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "every-day",
+   "word": "every day",
+   "category": "Time & Days",
+   "synonyms": [
+    "daily",
+    "everyday"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "weekend",
+   "word": "weekend",
+   "category": "Time & Days",
+   "synonyms": [
+    "weekends"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "monday",
+   "word": "Monday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "tuesday",
+   "word": "Tuesday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "wednesday",
+   "word": "Wednesday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "thursday",
+   "word": "Thursday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "friday",
+   "word": "Friday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "saturday",
+   "word": "Saturday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sunday",
+   "word": "Sunday",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "birthday",
+   "word": "birthday",
+   "category": "Time & Days",
+   "synonyms": [
+    "birthdays"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "holiday",
+   "word": "holiday",
+   "category": "Time & Days",
+   "synonyms": [
+    "vacation",
+    "holidays"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "early",
+   "word": "early",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "late",
+   "word": "late",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "past",
+   "word": "past",
+   "category": "Time & Days",
+   "synonyms": [
+    "ago"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "future",
+   "word": "future",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "again",
+   "word": "again",
+   "category": "Time & Days",
+   "synonyms": [
+    "repeat"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "calendar",
+   "word": "calendar",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "clock",
+   "word": "clock",
+   "category": "Time & Days",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "noon",
+   "word": "noon",
+   "category": "Time & Days",
+   "synonyms": [
+    "midday"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "first",
+   "word": "first",
+   "category": "Time & Days",
+   "synonyms": [
+    "firstly"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "home",
+   "word": "home",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "house",
+   "word": "house",
+   "category": "Places",
+   "synonyms": [
+    "houses"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "place",
+   "word": "place",
+   "category": "Places",
+   "synonyms": [
+    "places"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "hospital",
+   "word": "hospital",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "church",
+   "word": "church",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "restaurant",
+   "word": "restaurant",
+   "category": "Places",
+   "synonyms": [
+    "cafe"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "store",
+   "word": "store",
+   "category": "Places",
+   "synonyms": [
+    "shop",
+    "market"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "bank",
+   "word": "bank",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bathroom",
+   "word": "bathroom",
+   "category": "Places",
+   "synonyms": [
+    "toilet",
+    "restroom",
+    "washroom"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "kitchen",
+   "word": "kitchen",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bedroom",
+   "word": "bedroom",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "room",
+   "word": "room",
+   "category": "Places",
+   "synonyms": [
+    "rooms"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "office",
+   "word": "office",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "city",
+   "word": "city",
+   "category": "Places",
+   "synonyms": [
+    "town"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "country",
+   "word": "country",
+   "category": "Places",
+   "synonyms": [
+    "nation"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "library",
+   "word": "library",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "airport",
+   "word": "airport",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "street",
+   "word": "street",
+   "category": "Places",
+   "synonyms": [
+    "road"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "outside",
+   "word": "outside",
+   "category": "Places",
+   "synonyms": [
+    "outdoors"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "inside",
+   "word": "inside",
+   "category": "Places",
+   "synonyms": [
+    "indoors"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "here",
+   "word": "here",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "there",
+   "word": "there",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "hotel",
+   "word": "hotel",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "farm",
+   "word": "farm",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "zoo",
+   "word": "zoo",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "university",
+   "word": "university",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "world",
+   "word": "world",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "near",
+   "word": "near",
+   "category": "Places",
+   "synonyms": [
+    "nearby"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "far",
+   "word": "far",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "left",
+   "word": "left",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "right",
+   "word": "right",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "up",
+   "word": "up",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "down",
+   "word": "down",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "park",
+   "word": "park",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "building",
+   "word": "building",
+   "category": "Places",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "go",
+   "word": "go",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "going",
+    "went",
+    "goes",
+    "gone"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "come",
+   "word": "come",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "coming",
+    "came",
+    "comes"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "eat",
+   "word": "eat",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "eating",
+    "ate",
+    "eaten"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "sleep",
+   "word": "sleep",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "sleeping",
+    "slept",
+    "asleep"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "wake-up",
+   "word": "wake up",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "woke up",
+    "awake",
+    "wake"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "sit",
+   "word": "sit",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "sitting",
+    "sat"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "stand",
+   "word": "stand",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "standing",
+    "stood"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "walk",
+   "word": "walk",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "walking",
+    "walked"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "run",
+   "word": "run",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "running",
+    "ran"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "play",
+   "word": "play",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "playing",
+    "played"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "work",
+   "word": "work",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "working",
+    "worked",
+    "job"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "study",
+   "word": "study",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "studying",
+    "studied"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "learn",
+   "word": "learn",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "learning",
+    "learned",
+    "learnt"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "read",
+   "word": "read",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "reading"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "write",
+   "word": "write",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "writing",
+    "wrote",
+    "written"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "draw",
+   "word": "draw",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "drawing",
+    "drew"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "see",
+   "word": "see",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "saw",
+    "seen",
+    "seeing"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "look",
+   "word": "look",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "looking",
+    "looked"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "watch",
+   "word": "watch",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "watching",
+    "watched"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "listen",
+   "word": "listen",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "listening",
+    "listened",
+    "hear",
+    "heard"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "talk",
+   "word": "talk",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "talking",
+    "talked",
+    "speak",
+    "speaking",
+    "spoke",
+    "chat"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "say",
+   "word": "say",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "said",
+    "saying"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "tell",
+   "word": "tell",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "told",
+    "telling"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sign",
+   "word": "sign",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "signing",
+    "signed",
+    "sign language"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "know",
+   "word": "know",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "knew",
+    "known",
+    "knowing"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "think",
+   "word": "think",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "thought",
+    "thinking"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "understand",
+   "word": "understand",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "understood",
+    "understanding"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "remember",
+   "word": "remember",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "remembered"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "forget",
+   "word": "forget",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "forgot",
+    "forgotten"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "want",
+   "word": "want",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "wanted",
+    "wants"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "need",
+   "word": "need",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "needs",
+    "needed",
+    "must",
+    "should"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "have",
+   "word": "have",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "has",
+    "had"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "give",
+   "word": "give",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "gave",
+    "given",
+    "giving"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "take",
+   "word": "take",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "took",
+    "taken",
+    "taking"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "help",
+   "word": "help",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "helped",
+    "helping"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "make",
+   "word": "make",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "made",
+    "making"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "buy",
+   "word": "buy",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "bought",
+    "buying",
+    "purchase"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pay",
+   "word": "pay",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "paid",
+    "paying"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sell",
+   "word": "sell",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "sold",
+    "selling"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "open",
+   "word": "open",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "opened",
+    "opening"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "close",
+   "word": "close",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "closed",
+    "closing",
+    "shut"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "wait",
+   "word": "wait",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "waiting",
+    "waited"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "stop",
+   "word": "stop",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "stopped",
+    "stopping"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "start",
+   "word": "start",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "started",
+    "starting",
+    "begin",
+    "began"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "finish",
+   "word": "finish",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "finished",
+    "done",
+    "complete"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "try",
+   "word": "try",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "tried",
+    "trying",
+    "attempt"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "call",
+   "word": "call",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "called",
+    "calling"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "send",
+   "word": "send",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "sent",
+    "sending"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bring",
+   "word": "bring",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "brought",
+    "bringing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "carry",
+   "word": "carry",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "carried",
+    "carrying"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "wash",
+   "word": "wash",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "washed",
+    "washing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "clean",
+   "word": "clean",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "cleaned",
+    "cleaning",
+    "nice"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "swim",
+   "word": "swim",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "swimming",
+    "swam"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "dance",
+   "word": "dance",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "dancing",
+    "danced"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "drive",
+   "word": "drive",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "driving",
+    "drove"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fly",
+   "word": "fly",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "flying",
+    "flew"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "travel",
+   "word": "travel",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "traveling",
+    "travelling",
+    "trip"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "visit",
+   "word": "visit",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "visited",
+    "visiting"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "live",
+   "word": "live",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "living",
+    "lived"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "die",
+   "word": "die",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "died",
+    "dead",
+    "death"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "find",
+   "word": "find",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "found",
+    "finding"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "lose",
+   "word": "lose",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "lost",
+    "losing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "ask",
+   "word": "ask",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "asked",
+    "asking"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "answer",
+   "word": "answer",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "answered",
+    "reply"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "meet",
+   "word": "meet",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "met",
+    "meeting"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "follow",
+   "word": "follow",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "followed",
+    "following"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "show",
+   "word": "show",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "showed",
+    "shown"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "use",
+   "word": "use",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "used",
+    "using"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "change",
+   "word": "change",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "changed",
+    "changing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "move",
+   "word": "move",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "moved",
+    "moving"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "stay",
+   "word": "stay",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "stayed",
+    "staying"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "touch",
+   "word": "touch",
+   "category": "Actions/Verbs",
+   "synonyms": [
+    "touched",
+    "touching"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "school",
+   "word": "school",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "class",
+   "word": "class",
+   "category": "School",
+   "synonyms": [
+    "classes"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "book",
+   "word": "book",
+   "category": "School",
+   "synonyms": [
+    "books"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "paper",
+   "word": "paper",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pen",
+   "word": "pen",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "pencil",
+   "word": "pencil",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "homework",
+   "word": "homework",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "test",
+   "word": "test",
+   "category": "School",
+   "synonyms": [
+    "exam",
+    "quiz"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "lesson",
+   "word": "lesson",
+   "category": "School",
+   "synonyms": [
+    "lessons"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "math",
+   "word": "math",
+   "category": "School",
+   "synonyms": [
+    "mathematics",
+    "maths"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "science",
+   "word": "science",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "english",
+   "word": "English",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "history",
+   "word": "history",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "art",
+   "word": "art",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "music",
+   "word": "music",
+   "category": "School",
+   "synonyms": [
+    "song"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "computer",
+   "word": "computer",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "internet",
+   "word": "internet",
+   "category": "School",
+   "synonyms": [
+    "online"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "email",
+   "word": "email",
+   "category": "School",
+   "synonyms": [
+    "e-mail"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "word",
+   "word": "word",
+   "category": "School",
+   "synonyms": [
+    "words"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sentence",
+   "word": "sentence",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "language",
+   "word": "language",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "alphabet",
+   "word": "alphabet",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "number",
+   "word": "number",
+   "category": "School",
+   "synonyms": [
+    "numbers"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "teach",
+   "word": "teach",
+   "category": "School",
+   "synonyms": [
+    "taught",
+    "teaching"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "practice",
+   "word": "practice",
+   "category": "School",
+   "synonyms": [
+    "practise",
+    "rehearse"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "college",
+   "word": "college",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "graduate",
+   "word": "graduate",
+   "category": "School",
+   "synonyms": [
+    "graduation"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "desk",
+   "word": "desk",
+   "category": "School",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "smart",
+   "word": "smart",
+   "category": "School",
+   "synonyms": [
+    "clever",
+    "intelligent"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "idea",
+   "word": "idea",
+   "category": "School",
+   "synonyms": [
+    "ideas"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "emergency",
+   "word": "emergency",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "urgent"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "pain",
+   "word": "pain",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "hurt",
+    "hurts",
+    "ache",
+    "painful"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "sick",
+   "word": "sick",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "ill",
+    "unwell"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "medicine",
+   "word": "medicine",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "medication"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "ambulance",
+   "word": "ambulance",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fire",
+   "word": "fire",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "danger",
+   "word": "danger",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "dangerous"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "safe",
+   "word": "safe",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "safety"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "careful",
+   "word": "careful",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "be careful"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "accident",
+   "word": "accident",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "blood",
+   "word": "blood",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "bleeding"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "headache",
+   "word": "headache",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fever",
+   "word": "fever",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cough",
+   "word": "cough",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "vomit",
+   "word": "vomit",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "throw up"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "dizzy",
+   "word": "dizzy",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "allergy",
+   "word": "allergy",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "allergic"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "breathe",
+   "word": "breathe",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "breath",
+    "breathing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "heart",
+   "word": "heart",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pill",
+   "word": "pill",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "pills",
+    "tablet"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "injection",
+   "word": "injection",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "shot",
+    "vaccine"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "broken",
+   "word": "broken",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "break",
+    "broke"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "healthy",
+   "word": "healthy",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "health",
+    "well"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "fall",
+   "word": "fall",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "fell",
+    "falling"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "body",
+   "word": "body",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "head",
+   "word": "head",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "hand",
+   "word": "hand",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "hands"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "eye",
+   "word": "eye",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "eyes"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "ear",
+   "word": "ear",
+   "category": "Health & Emergency",
+   "synonyms": [
+    "ears"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "nose",
+   "word": "nose",
+   "category": "Health & Emergency",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "bed",
+   "word": "bed",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "chair",
+   "word": "chair",
+   "category": "Home",
+   "synonyms": [
+    "seat"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "table",
+   "word": "table",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "door",
+   "word": "door",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "window",
+   "word": "window",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "tv",
+   "word": "TV",
+   "category": "Home",
+   "synonyms": [
+    "television"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "phone",
+   "word": "phone",
+   "category": "Home",
+   "synonyms": [
+    "telephone",
+    "mobile",
+    "cellphone"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "light",
+   "word": "light",
+   "category": "Home",
+   "synonyms": [
+    "lamp"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "clothes",
+   "word": "clothes",
+   "category": "Home",
+   "synonyms": [
+    "clothing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "shirt",
+   "word": "shirt",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "shoes",
+   "word": "shoes",
+   "category": "Home",
+   "synonyms": [
+    "shoe"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "hat",
+   "word": "hat",
+   "category": "Home",
+   "synonyms": [
+    "cap"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "glasses",
+   "word": "glasses",
+   "category": "Home",
+   "synonyms": [
+    "spectacles"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bag",
+   "word": "bag",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "key",
+   "word": "key",
+   "category": "Home",
+   "synonyms": [
+    "keys"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "money",
+   "word": "money",
+   "category": "Home",
+   "synonyms": [
+    "cash"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "toy",
+   "word": "toy",
+   "category": "Home",
+   "synonyms": [
+    "toys"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "game",
+   "word": "game",
+   "category": "Home",
+   "synonyms": [
+    "games"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "ball",
+   "word": "ball",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "picture",
+   "word": "picture",
+   "category": "Home",
+   "synonyms": [
+    "photo",
+    "photograph"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "blanket",
+   "word": "blanket",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pillow",
+   "word": "pillow",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "soap",
+   "word": "soap",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "towel",
+   "word": "towel",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "toothbrush",
+   "word": "toothbrush",
+   "category": "Home",
+   "synonyms": [
+    "brush teeth"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sofa",
+   "word": "sofa",
+   "category": "Home",
+   "synonyms": [
+    "couch"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "refrigerator",
+   "word": "refrigerator",
+   "category": "Home",
+   "synonyms": [
+    "fridge"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "stairs",
+   "word": "stairs",
+   "category": "Home",
+   "synonyms": [
+    "steps"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "floor",
+   "word": "floor",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "wall",
+   "word": "wall",
+   "category": "Home",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "red",
+   "word": "red",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "blue",
+   "word": "blue",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "green",
+   "word": "green",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "yellow",
+   "word": "yellow",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "orange",
+   "word": "orange",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "purple",
+   "word": "purple",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pink",
+   "word": "pink",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "brown",
+   "word": "brown",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "black",
+   "word": "black",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "white",
+   "word": "white",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "gray",
+   "word": "gray",
+   "category": "Colors",
+   "synonyms": [
+    "grey"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "gold",
+   "word": "gold",
+   "category": "Colors",
+   "synonyms": [
+    "golden"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "silver",
+   "word": "silver",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "color",
+   "word": "color",
+   "category": "Colors",
+   "synonyms": [
+    "colour",
+    "colors",
+    "colours"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "dark",
+   "word": "dark",
+   "category": "Colors",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "weather",
+   "word": "weather",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sun",
+   "word": "sun",
+   "category": "Weather",
+   "synonyms": [
+    "sunny",
+    "sunshine"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "rain",
+   "word": "rain",
+   "category": "Weather",
+   "synonyms": [
+    "raining",
+    "rainy"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "snow",
+   "word": "snow",
+   "category": "Weather",
+   "synonyms": [
+    "snowing",
+    "snowy"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "wind",
+   "word": "wind",
+   "category": "Weather",
+   "synonyms": [
+    "windy"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cloud",
+   "word": "cloud",
+   "category": "Weather",
+   "synonyms": [
+    "cloudy",
+    "clouds"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "hot",
+   "word": "hot",
+   "category": "Weather",
+   "synonyms": [
+    "heat"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "cold",
+   "word": "cold",
+   "category": "Weather",
+   "synonyms": [
+    "chilly",
+    "freezing"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "warm",
+   "word": "warm",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cool",
+   "word": "cool",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "storm",
+   "word": "storm",
+   "category": "Weather",
+   "synonyms": [
+    "thunderstorm"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sky",
+   "word": "sky",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "rainbow",
+   "word": "rainbow",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "lightning",
+   "word": "lightning",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "temperature",
+   "word": "temperature",
+   "category": "Weather",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "animal",
+   "word": "animal",
+   "category": "Animals",
+   "synonyms": [
+    "animals"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "dog",
+   "word": "dog",
+   "category": "Animals",
+   "synonyms": [
+    "puppy",
+    "dogs"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "cat",
+   "word": "cat",
+   "category": "Animals",
+   "synonyms": [
+    "kitten",
+    "cats"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "bird",
+   "word": "bird",
+   "category": "Animals",
+   "synonyms": [
+    "birds"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "horse",
+   "word": "horse",
+   "category": "Animals",
+   "synonyms": [
+    "horses"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "cow",
+   "word": "cow",
+   "category": "Animals",
+   "synonyms": [
+    "cows"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "sheep",
+   "word": "sheep",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "goat",
+   "word": "goat",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "duck",
+   "word": "duck",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pig",
+   "word": "pig",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "rabbit",
+   "word": "rabbit",
+   "category": "Animals",
+   "synonyms": [
+    "bunny"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "mouse",
+   "word": "mouse",
+   "category": "Animals",
+   "synonyms": [
+    "mice"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "lion",
+   "word": "lion",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "tiger",
+   "word": "tiger",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "elephant",
+   "word": "elephant",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "monkey",
+   "word": "monkey",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bear",
+   "word": "bear",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "snake",
+   "word": "snake",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "frog",
+   "word": "frog",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "bee",
+   "word": "bee",
+   "category": "Animals",
+   "synonyms": [
+    "bees"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "butterfly",
+   "word": "butterfly",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "spider",
+   "word": "spider",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "turtle",
+   "word": "turtle",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "giraffe",
+   "word": "giraffe",
+   "category": "Animals",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "pet",
+   "word": "pet",
+   "category": "Animals",
+   "synonyms": [
+    "pets"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "car",
+   "word": "car",
+   "category": "Transport",
+   "synonyms": [
+    "cars",
+    "vehicle"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "bus",
+   "word": "bus",
+   "category": "Transport",
+   "synonyms": [
+    "buses"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "train",
+   "word": "train",
+   "category": "Transport",
+   "synonyms": [
+    "trains",
+    "railway"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "airplane",
+   "word": "airplane",
+   "category": "Transport",
+   "synonyms": [
+    "plane",
+    "aeroplane",
+    "flight"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "bicycle",
+   "word": "bicycle",
+   "category": "Transport",
+   "synonyms": [
+    "bike",
+    "cycle"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "motorcycle",
+   "word": "motorcycle",
+   "category": "Transport",
+   "synonyms": [
+    "motorbike"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "boat",
+   "word": "boat",
+   "category": "Transport",
+   "synonyms": [
+    "ship"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "taxi",
+   "word": "taxi",
+   "category": "Transport",
+   "synonyms": [
+    "cab"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "truck",
+   "word": "truck",
+   "category": "Transport",
+   "synonyms": [
+    "lorry"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "ticket",
+   "word": "ticket",
+   "category": "Transport",
+   "synonyms": [
+    "tickets"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "traffic",
+   "word": "traffic",
+   "category": "Transport",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "map",
+   "word": "map",
+   "category": "Transport",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "helicopter",
+   "word": "helicopter",
+   "category": "Transport",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "arrive",
+   "word": "arrive",
+   "category": "Transport",
+   "synonyms": [
+    "arrived",
+    "arrival",
+    "reach"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "leave",
+   "word": "leave",
+   "category": "Transport",
+   "synonyms": [
+    "depart",
+    "leaving"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "yes",
+   "word": "yes",
+   "category": "Common Phrases",
+   "synonyms": [
+    "yeah",
+    "yep",
+    "yup"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "no",
+   "word": "no",
+   "category": "Common Phrases",
+   "synonyms": [
+    "nope"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "okay",
+   "word": "okay",
+   "category": "Common Phrases",
+   "synonyms": [
+    "ok",
+    "alright",
+    "all right"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "good",
+   "word": "good",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "bad",
+   "word": "bad",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "my-name-is",
+   "word": "my name is",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "what-is-your-name",
+   "word": "what is your name",
+   "category": "Common Phrases",
+   "synonyms": [
+    "what's your name"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "i-love-you",
+   "word": "I love you",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "i-dont-know",
+   "word": "I don't know",
+   "category": "Common Phrases",
+   "synonyms": [
+    "dunno"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "i-dont-understand",
+   "word": "I don't understand",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "please-repeat",
+   "word": "please repeat",
+   "category": "Common Phrases",
+   "synonyms": [
+    "say again"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "slow-down",
+   "word": "slow down",
+   "category": "Common Phrases",
+   "synonyms": [
+    "slowly",
+    "slow"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "help-me",
+   "word": "help me",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "same",
+   "word": "same",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "different",
+   "word": "different",
+   "category": "Common Phrases",
+   "synonyms": [
+    "difference"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "maybe",
+   "word": "maybe",
+   "category": "Common Phrases",
+   "synonyms": [
+    "perhaps",
+    "might"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "with",
+   "word": "with",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "not",
+   "word": "not",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "can",
+   "word": "can",
+   "category": "Common Phrases",
+   "synonyms": [
+    "could",
+    "able"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "cant",
+   "word": "can't",
+   "category": "Common Phrases",
+   "synonyms": [
+    "cannot",
+    "unable"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "will",
+   "word": "will",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "all",
+   "word": "all",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "very",
+   "word": "very",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "many",
+   "word": "many",
+   "category": "Common Phrases",
+   "synonyms": [
+    "lots",
+    "a lot"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "my",
+   "word": "my",
+   "category": "Common Phrases",
+   "synonyms": [
+    "mine"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "name",
+   "word": "name",
+   "category": "Common Phrases",
+   "synonyms": [
+    "names",
+    "named"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "because",
+   "word": "because",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "better",
+   "word": "better",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "old",
+   "word": "old",
+   "category": "Common Phrases",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "quiet",
+   "word": "quiet",
+   "category": "Common Phrases",
+   "synonyms": [
+    "silent",
+    "silence"
+   ],
+   "oneOrTwoHanded": "two",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "asl-signs-rerun"
+    ]
+   }
+  },
+  {
+   "id": "letter-a",
+   "word": "A",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-b",
+   "word": "B",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-c",
+   "word": "C",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet"
+    ]
+   }
+  },
+  {
+   "id": "letter-d",
+   "word": "D",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-e",
+   "word": "E",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-f",
+   "word": "F",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-g",
+   "word": "G",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-h",
+   "word": "H",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-i",
+   "word": "I",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet"
+    ]
+   }
+  },
+  {
+   "id": "letter-j",
+   "word": "J",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl",
+     "own-recording"
+    ]
+   }
+  },
+  {
+   "id": "letter-k",
+   "word": "K",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-l",
+   "word": "L",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet"
+    ]
+   }
+  },
+  {
+   "id": "letter-m",
+   "word": "M",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-n",
+   "word": "N",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-o",
+   "word": "O",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-p",
+   "word": "P",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-q",
+   "word": "Q",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-r",
+   "word": "R",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-s",
+   "word": "S",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-t",
+   "word": "T",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-u",
+   "word": "U",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-v",
+   "word": "V",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-w",
+   "word": "W",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet",
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "letter-x",
+   "word": "X",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet"
+    ]
+   }
+  },
+  {
+   "id": "letter-y",
+   "word": "Y",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "mendeley-asl-alphabet"
+    ]
+   }
+  },
+  {
+   "id": "letter-z",
+   "word": "Z",
+   "category": "Alphabet",
+   "synonyms": [],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "own-recording"
+    ]
+   }
+  },
+  {
+   "id": "number-0",
+   "word": "0",
+   "category": "Numbers",
+   "synonyms": [
+    "zero"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false
+  },
+  {
+   "id": "number-1",
+   "word": "1",
+   "category": "Numbers",
+   "synonyms": [
+    "one"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-2",
+   "word": "2",
+   "category": "Numbers",
+   "synonyms": [
+    "two"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-3",
+   "word": "3",
+   "category": "Numbers",
+   "synonyms": [
+    "three"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-4",
+   "word": "4",
+   "category": "Numbers",
+   "synonyms": [
+    "four"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-5",
+   "word": "5",
+   "category": "Numbers",
+   "synonyms": [
+    "five"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-6",
+   "word": "6",
+   "category": "Numbers",
+   "synonyms": [
+    "six"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-7",
+   "word": "7",
+   "category": "Numbers",
+   "synonyms": [
+    "seven"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-8",
+   "word": "8",
+   "category": "Numbers",
+   "synonyms": [
+    "eight"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-9",
+   "word": "9",
+   "category": "Numbers",
+   "synonyms": [
+    "nine"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  },
+  {
+   "id": "number-10",
+   "word": "10",
+   "category": "Numbers",
+   "synonyms": [
+    "ten"
+   ],
+   "oneOrTwoHanded": "one",
+   "samplesCount": 0,
+   "trained": false,
+   "basic": {
+    "sources": [
+     "wlasl"
+    ]
+   }
+  }
+ ]
+}

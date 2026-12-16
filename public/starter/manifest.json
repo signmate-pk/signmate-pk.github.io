@@ -1,0 +1,69 @@
+{
+  "format": "signbridge-starter",
+  "version": 2,
+  "createdAt": "2026-12-06T09:51:47.446Z",
+  "file": "starter-library.signbridge",
+  "bytes": 11711911,
+  "words": 161,
+  "samples": 1932,
+  "samplesPerWord": 12,
+  "activeWords": 50,
+  "signers": 20,
+  "model": {
+    "classes": 63,
+    "epochs": 50,
+    "networkWeight": 0.65,
+    "measuredOnNewSigners": {
+      "method": "signer folds: each fold's test signers were never trained on; the rule was chosen on the validation signers",
+      "folds": [
+        "active-1-w50",
+        "active-2-w50",
+        "active-3-w50",
+        "active-4-w50",
+        "active-5-w50"
+      ],
+      "rule": {
+        "threshold": 0.75,
+        "minAgreement": 0.66
+      },
+      "words": {
+        "signs": 3256,
+        "top1": 0.772,
+        "top3": 0.868,
+        "rightAtRule": 0.287,
+        "wrongAtRule": 0.003
+      },
+      "outsideSigns": {
+        "signs": 6364,
+        "shownAsWord": 0.047,
+        "bySource": {
+          "outside": {
+            "signs": 720,
+            "shownAsWord": 0.044
+          },
+          "inactive": {
+            "signs": 4666,
+            "shownAsWord": 0.056
+          },
+          "dropped": {
+            "signs": 978,
+            "shownAsWord": 0.006
+          }
+        }
+      }
+    }
+  },
+  "sources": {
+    "asl-signs-rerun": {
+      "samples": 1644,
+      "name": "Google - Isolated Sign Language Recognition, Rerun Set (Kaggle: sohier/461054610546105)",
+      "licence": "CC0 1.0 (public domain)"
+    },
+    "mendeley-asl-alphabet": {
+      "samples": 288,
+      "name": "ASL alphabet pictures, Mendeley Data, DOI 10.17632/97yd3b5f5h.1",
+      "licence": "CC BY 4.0 — credit: Elisa Cabana Garceran del Vall"
+    }
+  },
+  "note": "Landmarks only (no pictures or video). WLASL data is never included (local use only)."
+}

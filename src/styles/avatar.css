@@ -1,0 +1,235 @@
+/* ------------------------------------------------------------------ Text → Sign */
+
+.text-to-sign {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-pad);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.text-to-sign .page-head {
+  margin-bottom: 0;
+}
+
+.text-to-sign__grid {
+  display: grid;
+  grid-template-columns: minmax(18rem, 2fr) minmax(0, 3fr);
+  gap: var(--page-pad);
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .text-to-sign__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.text-input {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.text-input__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.text-input__area {
+  min-height: 5.5rem;
+  resize: vertical;
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.examples__label {
+  margin-right: 0.25rem;
+  color: var(--text-3);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ avatar */
+
+.avatar-card {
+  padding: 0.75rem;
+}
+
+.avatar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.avatar__stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  max-height: calc(100dvh - var(--nav-h) - 16rem);
+  min-height: 18rem;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background:
+    radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--stage-accent) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, #0c1219, #05080b);
+}
+
+.avatar__holder {
+  position: absolute;
+  inset: 0;
+}
+
+.avatar__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.avatar__hint {
+  position: absolute;
+  inset: auto 0 1.2rem;
+  color: #6e7c8c;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.avatar__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.9rem 1.6rem;
+  border: 1px dashed rgba(255, 181, 71, 0.6);
+  border-radius: 16px;
+  background: rgba(10, 14, 19, 0.85);
+  color: #ffb547;
+  transform: translate(-50%, -50%);
+  animation: fade-in var(--fast) var(--ease);
+}
+
+.avatar__card span {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.avatar__card small {
+  color: #a7b3c2;
+  font-size: 0.75rem;
+}
+
+.avatar__label {
+  min-height: 2.6rem;
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.avatar__spelled {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+
+.avatar__letter {
+  color: var(--text-3);
+  transition: color var(--fast) var(--ease);
+}
+
+.avatar__letter--on {
+  color: var(--accent);
+}
+
+.avatar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.avatar__controls .icon-btn[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.avatar__controls .icon-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.avatar__play {
+  min-width: 8rem;
+}
+
+/* ------------------------------------------------------------------ word chips */
+
+.word-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background var(--fast) var(--ease),
+    border-color var(--fast) var(--ease),
+    transform var(--fast) var(--ease);
+}
+
+.word-chip:hover {
+  background: var(--surface-3);
+}
+
+.word-chip--spelled {
+  border-style: dashed;
+}
+
+.word-chip--missing {
+  border-color: color-mix(in srgb, var(--warn) 60%, transparent);
+}
+
+.word-chip--current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.word-chip__tag {
+  padding: 0 0.35rem;
+  border-radius: 6px;
+  background: var(--surface-3);
+  color: var(--text-3);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}

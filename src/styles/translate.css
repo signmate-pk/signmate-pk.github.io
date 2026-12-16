@@ -1,0 +1,291 @@
+/* ------------------------------------------------------------------ translate layout */
+
+.translate-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-pad);
+}
+
+.translate__below {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr) minmax(16rem, 1fr);
+  gap: var(--page-pad);
+  align-items: start;
+}
+
+@media (max-width: 1200px) {
+  .translate__below {
+    grid-template-columns: 1fr 1fr;
+  }
+  .translate__below .transcript {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .translate__below {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------ prediction card */
+
+.prediction__word {
+  display: flex;
+  align-items: center;
+  min-height: 3.6rem;
+  font-size: clamp(2.2rem, 3.2vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+  animation: drop-in var(--med) var(--ease);
+}
+
+.prediction__word svg {
+  width: 3rem;
+  height: 3rem;
+}
+
+.prediction__word--unsure {
+  color: var(--warn);
+}
+
+.prediction__word--live {
+  gap: 0.7rem;
+  color: var(--text-2);
+  font-size: 1.25rem;
+  font-weight: 650;
+  animation: none;
+}
+
+.prediction__pulse {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 0.9s ease-in-out infinite;
+}
+
+.prediction__confidence {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.prediction__confidence .confidence {
+  height: 10px;
+}
+
+.prediction__note {
+  margin-top: 0.4rem;
+  color: var(--text-2);
+  font-size: 0.84rem;
+}
+
+.prediction__empty {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-height: 3.6rem;
+  font-size: 0.95rem;
+}
+
+.prediction__empty svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.prediction__steps {
+  margin: 0.2rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.prediction__steps li + li {
+  margin-top: 0.2rem;
+}
+
+.prediction__cta {
+  align-self: flex-start;
+  margin-top: 0.45rem;
+  text-decoration: none;
+}
+
+.guesses {
+  margin-top: 0.9rem;
+}
+
+.guesses__label {
+  color: var(--text-3);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.guesses__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guess {
+  display: grid;
+  grid-template-columns: minmax(5rem, 9rem) 1fr 3rem;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.86rem;
+}
+
+.guess__word {
+  overflow: hidden;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guess__value {
+  color: var(--text-2);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ------------------------------------------------------------------ sentence bar */
+
+.sentence__english {
+  min-height: 2.4rem;
+  font-size: clamp(1.35rem, 1.8vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.sentence__gloss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  min-height: 1.8rem;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+}
+
+.gloss-chip {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  animation: drop-in var(--med) var(--ease);
+}
+
+.sentence__timer {
+  height: 3px;
+  margin-top: 0.75rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+.sentence__timer-fill {
+  height: 100%;
+  background: var(--accent);
+  animation: fill var(--duration) linear both;
+}
+
+.sentence__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+}
+
+.sentence__actions .btn {
+  padding: 0.5rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+/* ------------------------------------------------------------------ transcript */
+
+.transcript__list {
+  display: flex;
+  flex-direction: column;
+  max-height: 22rem;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.transcript__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.9rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border);
+  animation: fade-in var(--med) var(--ease);
+}
+
+.transcript__item:first-child {
+  border-top: 0;
+}
+
+.transcript__item time {
+  padding-top: 0.2rem;
+  color: var(--text-3);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.transcript__english {
+  font-size: 1.05rem;
+  font-weight: 620;
+}
+
+.transcript__gloss {
+  margin-top: 0.15rem;
+  color: var(--text-3);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------------------------------------------ Urdu subtitles */
+
+.urdu {
+  margin-top: 0.5rem;
+  color: var(--text-2);
+  font-family: "Noto Nastaliq Urdu", "Urdu Typesetting", "Jameel Noori Nastaleeq", "Segoe UI", serif;
+  font-size: 1.25rem;
+  line-height: 2.1; /* Nastaliq needs tall lines */
+  text-align: right;
+}
+
+.urdu--small {
+  margin-top: 0.1rem;
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+
+/* ------------------------------------------------------------------ controls */
+
+.range {
+  width: 12rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.training {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}

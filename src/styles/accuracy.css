@@ -1,0 +1,547 @@
+/* Phase 6: Accuracy Test page (accuracy per word, confused pairs, performance targets). */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.accuracy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-pad);
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+.accuracy__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.accuracy__head h1 {
+  margin: 0 0 0.25rem;
+}
+
+.accuracy__head p {
+  max-width: 62ch;
+  margin: 0;
+}
+
+.accuracy .card__header h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.accuracy .card__header h2 svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--text-3);
+}
+
+/* ------------------------------------------------------------------ run card */
+
+.acc-run {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.acc-run__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.acc-run__count {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.acc-run__how {
+  max-width: 70ch;
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.acc-run__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.acc-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-2);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.acc-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.acc-progress .muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-progress svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.acc-run .notice {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ result tiles */
+
+.acc-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 1100px) {
+  .acc-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .acc-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------------ words below 80% */
+
+.acc-weak {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  background: color-mix(in srgb, var(--danger) 5%, var(--surface));
+}
+
+.acc-weak h2 {
+  color: var(--danger);
+}
+
+.acc-weak h2 svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.acc-weak--starter {
+  border-color: color-mix(in srgb, var(--warn) 40%, var(--border));
+  background: color-mix(in srgb, var(--warn) 5%, var(--surface));
+}
+
+.acc-weak--starter h2 {
+  color: var(--text);
+}
+
+.acc-weak--starter h2 svg {
+  color: var(--warn);
+}
+
+.acc-weak--clear {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--border));
+  background: color-mix(in srgb, var(--ok) 6%, var(--surface));
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.acc-weak--clear svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.acc-weak__lead {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+
+.acc-weak__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.acc-weak__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+
+.acc-weak__item .btn {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.acc-weak__score {
+  color: var(--danger);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-weak__starter {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.acc-weak-tag {
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.acc-weak-tag--starter {
+  background: var(--surface-3);
+  color: var(--text-3);
+}
+
+.acc-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.acc-tile__label {
+  color: var(--text-3);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.acc-tile__value {
+  font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.acc-tile__detail {
+  color: var(--text-2);
+  font-size: 0.8rem;
+}
+
+.acc-tile--ok .acc-tile__value {
+  color: var(--ok);
+}
+
+.acc-tile--warn .acc-tile__value {
+  color: var(--warn);
+}
+
+.acc-tile--bad .acc-tile__value {
+  color: var(--danger);
+}
+
+/* ------------------------------------------------------------------ pairs + per-word table */
+
+.acc-grid {
+  display: grid;
+  grid-template-columns: minmax(20rem, 2fr) minmax(0, 3fr);
+  gap: var(--page-pad);
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .acc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.acc-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.acc-pair {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "words count"
+    "detail actions";
+  align-items: center;
+  gap: 0.1rem 0.75rem;
+  padding: 0.6rem 0.2rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.acc-pair:last-child {
+  border-bottom: 0;
+}
+
+.acc-pair__words {
+  grid-area: words;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 1.05rem;
+}
+
+.acc-pair__words svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--text-3);
+}
+
+.acc-pair__count {
+  grid-area: count;
+  justify-self: end;
+  color: var(--danger);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-pair__detail {
+  grid-area: detail;
+  font-size: 0.8rem;
+}
+
+.acc-pair__actions {
+  grid-area: actions;
+  justify-self: end;
+}
+
+.acc-table-wrap {
+  overflow-x: auto;
+}
+
+.acc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.acc-table th,
+.acc-table td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.acc-table thead th {
+  color: var(--text-3);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.acc-table tbody tr:last-child th,
+.acc-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.acc-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.acc-table tbody th {
+  font-weight: 700;
+}
+
+.acc-word {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.acc-table__score {
+  min-width: 9rem;
+  white-space: nowrap;
+}
+
+.acc-table .btn {
+  white-space: nowrap;
+}
+
+.acc-table__ratio {
+  margin-left: 0.4rem;
+  color: var(--text-3);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-table__category {
+  display: block;
+  color: var(--text-3);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.acc-table__weak th {
+  color: var(--danger);
+}
+
+.acc-table td:nth-child(2) {
+  min-width: 9rem;
+  white-space: nowrap;
+}
+
+.acc-bar {
+  display: inline-block;
+  width: 5.5rem;
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--surface-3);
+  vertical-align: middle;
+}
+
+.acc-bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+}
+
+.acc-bar__fill--ok {
+  background: var(--ok);
+}
+
+.acc-bar__fill--warn {
+  background: var(--warn);
+}
+
+.acc-bar__fill--bad {
+  background: var(--danger);
+}
+
+.acc-table__percent {
+  margin-left: 0.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.acc-table__confused {
+  color: var(--text-2);
+  font-size: 0.82rem;
+}
+
+.acc-words .acc-table-wrap {
+  max-height: calc(100dvh - var(--nav-h) - 12rem);
+  overflow-y: auto;
+}
+
+.acc-words thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+
+.acc-meta {
+  margin: -0.5rem 0 0;
+  font-size: 0.8rem;
+}
+
+/* ------------------------------------------------------------------ performance targets */
+
+.acc-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.acc-target svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--text-3);
+}
+
+.acc-target__measured {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.acc-targets td.muted {
+  font-size: 0.82rem;
+}
+
+.acc-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.acc-state svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.acc-state--ok {
+  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  color: var(--ok);
+}
+
+.acc-state--bad {
+  background: color-mix(in srgb, var(--danger) 14%, transparent);
+  color: var(--danger);
+}
+
+.acc-state--pending {
+  background: var(--surface-2);
+  color: var(--text-2);
+}

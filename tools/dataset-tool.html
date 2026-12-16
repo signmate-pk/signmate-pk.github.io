@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- The app's asset paths (mediapipe/, models/) are relative to the site root. -->
+    <base href="/" />
+    <title>SignBridge dataset tool (development only)</title>
+    <style>
+      body { font: 14px system-ui, sans-serif; margin: 1.5rem; background: #0e1116; color: #e6edf3; }
+      button, select, input { font: inherit; margin: 0.2rem; }
+      #status { display: block; margin: 0.8rem 0; color: #19e3cf; }
+      #log { background: #161b22; padding: 0.8rem; max-height: 60vh; overflow: auto; white-space: pre-wrap; }
+      #stage video { width: 240px; }
+      fieldset { border: 1px solid #30363d; margin: 0.6rem 0; }
+    </style>
+  </head>
+  <body>
+    <h1>Dataset tool</h1>
+    <p>
+      Runs SignBridge's own hand and body trackers on dataset videos and pictures, and saves the landmarks in the
+      datasets folder under <code>processed/</code>. Development only; nothing leaves this computer.
+    </p>
+    <label>Trackers on <select id="delegate"><option value="auto">GPU, else CPU</option><option value="CPU">CPU</option></select></label>
+    <fieldset>
+      <legend>WLASL videos (wlasl/_clips.json)</legend>
+      <label>At most <input id="limit" type="number" min="1" placeholder="all" style="width: 6rem" /> clips</label>
+      <button id="wlasl" type="button">Process WLASL</button>
+    </fieldset>
+    <fieldset>
+      <legend>Alphabet pictures</legend>
+      <label>Folder <input id="folder" value="mendeley-asl-alphabet/extracted" style="width: 22rem" /></label>
+      <label>Pictures per letter <input id="per-letter" type="number" value="200" style="width: 5rem" /></label>
+      <button id="alphabet" type="button">Process pictures</button>
+    </fieldset>
+    <strong id="status"></strong>
+    <div id="stage"></div>
+    <pre id="log"></pre>
+    <script type="module" src="../src/tools/datasetTool.ts"></script>
+  </body>
+</html>

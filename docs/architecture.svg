@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">SignBridge architecture</title>
+  <desc id="desc">Sign to text: webcam, MediaPipe hand and body points, tracking, segmentation, then a Web Worker with features, a few-shot recognizer and a neural network that vote, then the sentence builder and text, speech and Urdu output. Text to sign: typed or spoken text, tokenizer, sign plan and a 3D avatar. Everything is stored in the browser's IndexedDB and runs offline.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f766e" />
+    </marker>
+    <style>
+      .box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .key { fill: #ecfeff; stroke: #0f766e; stroke-width: 1.8; }
+      .t { font-size: 15px; font-weight: 700; fill: #0f172a; }
+      .s { font-size: 12px; fill: #475569; }
+      .lane { font-size: 12px; font-weight: 800; letter-spacing: 0.12em; fill: #0f766e; }
+      .flow { stroke: #475569; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .data { stroke: #0f766e; stroke-width: 1.8; stroke-dasharray: 6 5; fill: none; marker-end: url(#arrow-teal); }
+    </style>
+  </defs>
+
+  <rect width="1240" height="640" fill="#ffffff" />
+  <text x="40" y="44" font-size="24" font-weight="800" fill="#0f172a">SignBridge · how it works</text>
+  <text x="1200" y="44" text-anchor="end" font-size="13" fill="#475569">Breaking the silence, one sign at a time.</text>
+
+  <!-- Lane 1: Sign → Text -->
+  <text x="40" y="76" class="lane">SIGN → TEXT</text>
+
+  <rect x="40" y="90" width="180" height="84" rx="12" class="box" />
+  <text x="56" y="124" class="t">Webcam</text>
+  <text x="56" y="146" class="s">any laptop camera, 30 fps</text>
+
+  <rect x="255" y="90" width="180" height="84" rx="12" class="box" />
+  <text x="271" y="124" class="t">MediaPipe (GPU)</text>
+  <text x="271" y="146" class="s">21 points per hand × 2</text>
+  <text x="271" y="162" class="s">+ face, shoulders, arms</text>
+
+  <rect x="470" y="90" width="180" height="84" rx="12" class="box" />
+  <text x="486" y="124" class="t">Tracking</text>
+  <text x="486" y="146" class="s">left/right · smoothing</text>
+  <text x="486" y="162" class="s">"Move back", "More light"</text>
+
+  <rect x="685" y="90" width="180" height="84" rx="12" class="box" />
+  <text x="701" y="124" class="t">Segmenter</text>
+  <text x="701" y="146" class="s">sign starts: hands rise</text>
+  <text x="701" y="162" class="s">sign ends: pause or drop</text>
+
+  <path d="M220 132 H251" class="flow" />
+  <path d="M435 132 H466" class="flow" />
+  <path d="M650 132 H681" class="flow" />
+  <path d="M865 132 H916" class="flow" />
+
+  <!-- Web Worker -->
+  <rect x="900" y="66" width="300" height="258" rx="16" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="7 5" />
+  <text x="916" y="86" font-size="12" font-weight="800" fill="#0f766e">WEB WORKER · never blocks the camera</text>
+
+  <rect x="920" y="104" width="260" height="58" rx="10" class="key" />
+  <text x="934" y="128" class="t">Features</text>
+  <text x="934" y="148" class="s">32 moments × 133 numbers, from the chest</text>
+
+  <rect x="920" y="178" width="125" height="62" rx="10" class="key" />
+  <text x="932" y="204" class="t">Few-shot</text>
+  <text x="932" y="224" class="s">k-NN + DTW</text>
+
+  <rect x="1055" y="178" width="125" height="62" rx="10" class="key" />
+  <text x="1067" y="204" class="t">Neural net</text>
+  <text x="1067" y="224" class="s">TensorFlow.js</text>
+
+  <rect x="920" y="256" width="260" height="56" rx="10" class="key" />
+  <text x="934" y="280" class="t">Vote → word or "?"</text>
+  <text x="934" y="300" class="s">confidence + 3-cut stability check</text>
+
+  <path d="M982 162 V174" class="flow" />
+  <path d="M1117 162 V174" class="flow" />
+  <path d="M982 240 V252" class="flow" />
+  <path d="M1117 240 V252" class="flow" />
+
+  <rect x="685" y="242" width="180" height="72" rx="12" class="box" />
+  <text x="701" y="272" class="t">Sentence builder</text>
+  <text x="701" y="294" class="s">signed words → English</text>
+
+  <rect x="470" y="242" width="180" height="72" rx="12" class="key" />
+  <text x="486" y="272" class="t">Text · Speech · Urdu</text>
+  <text x="486" y="294" class="s">"I will go to school."</text>
+
+  <path d="M920 284 H869" class="flow" />
+  <path d="M685 278 H654" class="flow" />
+
+  <!-- Lane 2: Text → Sign -->
+  <text x="40" y="360" class="lane">TEXT → SIGN</text>
+
+  <rect x="40" y="374" width="180" height="80" rx="12" class="box" />
+  <text x="56" y="406" class="t">Type or speak</text>
+  <text x="56" y="428" class="s">an English sentence</text>
+
+  <rect x="255" y="374" width="180" height="80" rx="12" class="box" />
+  <text x="271" y="406" class="t">Tokenizer</text>
+  <text x="271" y="428" class="s">phrases · synonyms</text>
+  <text x="271" y="444" class="s">going → GO · drops "the"</text>
+
+  <rect x="470" y="374" width="180" height="80" rx="12" class="box" />
+  <text x="486" y="406" class="t">Sign plan</text>
+  <text x="486" y="428" class="s">your recordings, else</text>
+  <text x="486" y="444" class="s">fingerspelling A–Z</text>
+
+  <rect x="685" y="374" width="180" height="80" rx="12" class="key" />
+  <text x="701" y="406" class="t">3D avatar</text>
+  <text x="701" y="428" class="s">Three.js · smooth blends</text>
+  <text x="701" y="444" class="s">0.5×–2× · word highlight</text>
+
+  <path d="M220 414 H251" class="flow" />
+  <path d="M435 414 H466" class="flow" />
+  <path d="M650 414 H681" class="flow" />
+
+  <rect x="900" y="374" width="220" height="90" rx="12" class="box" />
+  <text x="916" y="400" class="t">Training Studio</text>
+  <text x="916" y="420" class="s">record 3–5 samples per word</text>
+  <text x="916" y="436" class="s">retrain the network</text>
+  <text x="916" y="452" class="s">Accuracy Test: what to re-record</text>
+
+  <!-- Storage -->
+  <text x="40" y="496" class="lane">STORED ON THE LAPTOP</text>
+  <rect x="40" y="508" width="1160" height="64" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="60" y="536" class="t">IndexedDB in the browser</text>
+  <text x="60" y="556" class="s">500-word vocabulary + A–Z + 0–10 · recorded samples (hand and body points only, never video) · trained network · one-file backup</text>
+
+  <path d="M1010 464 V504" class="data" />
+  <path d="M1165 508 V330" class="data" />
+  <path d="M560 508 V458" class="data" />
+
+  <text x="620" y="612" text-anchor="middle" font-size="13" fill="#475569">100% offline: the models, code and data are on the laptop. Nothing is sent anywhere.</text>
+</svg>
