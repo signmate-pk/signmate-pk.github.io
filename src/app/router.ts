@@ -4,9 +4,10 @@
  */
 import { useSyncExternalStore } from "react";
 
-export type Route = "translate" | "text" | "conversation" | "learn" | "train" | "settings" | "accuracy";
+export type Route = "home" | "translate" | "text" | "conversation" | "learn" | "train" | "settings" | "accuracy";
 
 export const ROUTES: readonly { id: Route; label: string; operatorOnly?: boolean; inNav?: false }[] = [
+  { id: "home", label: "Home" },
   { id: "translate", label: "Translate" },
   { id: "text", label: "Text → Sign" },
   { id: "conversation", label: "Conversation" },
@@ -17,7 +18,8 @@ export const ROUTES: readonly { id: Route; label: string; operatorOnly?: boolean
   { id: "accuracy", label: "Accuracy Test", operatorOnly: true, inNav: false },
 ];
 
-const DEFAULT_ROUTE: Route = "translate";
+// The website opens on the project's Home page; kiosk mode and the /translate/ link go straight to Translate.
+const DEFAULT_ROUTE: Route = "home";
 
 export function parseRoute(hash: string): Route {
   const id = hash.replace(/^#\/?/, "").split(/[/?]/)[0];

@@ -1,4 +1,4 @@
-import { Gauge, GraduationCap, Hand, LogOut, MessageSquareText, Monitor, Settings as SettingsIcon, Sparkles, Type } from "lucide-react";
+import { Gauge, GraduationCap, Hand, House, LogOut, MessageSquareText, Monitor, Settings as SettingsIcon, Sparkles, Type } from "lucide-react";
 import type { ReactNode } from "react";
 import { ROUTES, routeHref, type Route } from "../app/router";
 import { enterKiosk, exitKiosk } from "../kiosk/session";
@@ -10,6 +10,7 @@ import { Logo } from "./Logo";
 import { ThemePicker } from "./ThemePicker";
 
 const ROUTE_ICONS: Record<Route, ReactNode> = {
+  home: <House aria-hidden="true" />,
   translate: <Hand aria-hidden="true" />,
   text: <Type aria-hidden="true" />,
   conversation: <MessageSquareText aria-hidden="true" />,
@@ -57,7 +58,7 @@ export function TopNav({ route }: { route: Route }) {
   const routes = ROUTES.filter((item) => item.inNav !== false && !(kiosk && item.operatorOnly));
   return (
     <header className="topnav">
-      <a className="brand" href={routeHref("translate")} aria-label="SignBridge home">
+      <a className="brand" href={routeHref("home")} aria-label="SignBridge home">
         <Logo size={34} />
         <span className="brand__text">
           <span className="brand__name">SignBridge</span>

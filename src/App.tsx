@@ -7,6 +7,7 @@ import { ShortcutsDialog } from "./components/ShortcutsDialog";
 import { TopNav } from "./components/TopNav";
 import { enterKiosk, exitKiosk } from "./kiosk/session";
 import { metrics } from "./lib/metrics";
+import { HomePage } from "./pages/HomePage";
 import { TranslatePage } from "./pages/TranslatePage";
 import { shortcutAllowed } from "./lib/shortcuts";
 import { engineSettingsOf, getSettings, updateSettings, useSettings } from "./state/settings";
@@ -14,6 +15,7 @@ import { applyThemeToDocument } from "./state/themes";
 import { getEngine } from "./tracking/engine";
 
 const PAGE_LABELS = {
+  home: "Home page",
   translate: "Translate screen",
   text: "Text → Sign screen",
   conversation: "Conversation screen",
@@ -23,8 +25,8 @@ const PAGE_LABELS = {
   accuracy: "Accuracy Test",
 } as const;
 
-// Only the start screen (Translate) is in the first download; every other screen loads when it is
-// first opened (the avatar's Three.js, the studio, settings, the tests), keeping app start fast.
+// Only the Home page and the Translate screen are in the first download; every other screen loads when
+// it is first opened (the avatar's Three.js, the studio, settings, the tests), keeping app start fast.
 const TextToSignPage = lazy(() => import("./pages/TextToSignPage").then((module) => ({ default: module.TextToSignPage })));
 const ConversationPage = lazy(() => import("./pages/ConversationPage").then((module) => ({ default: module.ConversationPage })));
 const LearnPage = lazy(() => import("./pages/LearnPage").then((module) => ({ default: module.LearnPage })));
@@ -33,6 +35,7 @@ const SettingsPage = lazy(() => import("./pages/SettingsPage").then((module) => 
 const AccuracyPage = lazy(() => import("./pages/AccuracyPage").then((module) => ({ default: module.AccuracyPage })));
 
 const PAGES = {
+  home: HomePage,
   translate: TranslatePage,
   text: TextToSignPage,
   conversation: ConversationPage,

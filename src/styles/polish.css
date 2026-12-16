@@ -198,6 +198,29 @@ pre {
   transform: scale(0.97);
 }
 
+/* Seven screens with Home: labels stay on one line, and switch to icons a little earlier. */
+.topnav__link {
+  white-space: nowrap;
+}
+
+@media (max-width: 1450px) {
+  .topnav {
+    gap: 1rem;
+  }
+  .topnav__link {
+    padding: 0.5rem 0.72rem;
+  }
+}
+
+@media (max-width: 1260px) {
+  .topnav__link span {
+    display: none;
+  }
+  .topnav__link {
+    padding: 0.55rem;
+  }
+}
+
 .topnav__link[aria-current="page"] {
   background: var(--accent-soft);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
