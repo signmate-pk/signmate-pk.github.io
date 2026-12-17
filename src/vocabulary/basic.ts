@@ -1,5 +1,5 @@
 /**
- * The Basic ASL set: the everyday words SignBridge is trained and measured on (they have real
+ * The Basic ASL set: the everyday words SignMate is trained and measured on (they have real
  * training data), plus numbers 1–10 and the letters A–Z. Flagged in src/data/vocabulary.json by
  * scripts/build-vocabulary.mjs.
  *

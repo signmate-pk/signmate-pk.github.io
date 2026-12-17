@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { extractFeatures, FEATURE_WEIGHTS, FEATURES_PER_FRAME, HAND_FEATURES, SEQUENCE_LENGTH } from "../features/extract";
 import { mirrorSequence } from "../features/sequence";
 import { circling, still, syntheticCapture } from "../training/testSamples";
-import { aggregateVariants, blendWeight, combineScores, decide, fewShotThreshold, networkWeight, type WordScore } from "./combine";
+import { aggregateVariants, bestGuess, blendWeight, combineScores, decide, fewShotThreshold, networkWeight, type WordScore } from "./combine";
 import { rankEvidence } from "./recognizer";
 import { dtwDistance, summaryDistance } from "./dtw";
 import { closenessOf, KnnIndex, makeTemplate, scaleFeatures, summarize } from "./knn";
@@ -231,5 +231,17 @@ describe("hybrid scores and decisions", () => {
     const lastAccepted = { wordId: "hello", at: 9_500 };
     expect(decide([score("hello", 0.9)], 1, { ...options, lastAccepted })).toMatchObject({ kind: "repeat" });
     expect(decide([score("hello", 0.9)], 1, { ...options, lastAccepted, now: 11_000 })).toMatchObject({ kind: "accepted" });
+  });
+
+  it("turns an unsure sign into its best guess, keeping the repeat rule and a real no-match", () => {
+    const guess = (decision: ReturnType<typeof decide>, lastAccepted: { wordId: string; at: number } | null = null) =>
+      bestGuess(decision, lastAccepted, options.cooldownMs, options.now);
+    const low = decide([score("hello", 0.3), score("help", 0.2)], 1, options);
+    expect(guess(low)).toMatchObject({ kind: "accepted", wordId: "hello", confidence: 0.3 });
+    expect(guess(decide([score("help", 0.9)], 1 / 3, options))).toMatchObject({ kind: "accepted", wordId: "help" });
+    expect(guess(low, { wordId: "hello", at: 9_500 })).toMatchObject({ kind: "repeat", wordId: "hello" });
+    expect(guess(decide([], 0, options))).toMatchObject({ kind: "unsure", reason: "no-match" });
+    const confident = decide([score("hello", 0.8)], 1, options);
+    expect(guess(confident)).toBe(confident);
   });
 });

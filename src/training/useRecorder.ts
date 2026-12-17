@@ -1,5 +1,6 @@
 /** React state machine for recording one sample: idle → countdown 3-2-1 → recording → saving → idle. */
 import { useCallback, useEffect, useRef, useState } from "react";
+import { isMotionLetter } from "../recognition/letters";
 import { library } from "../storage/useLibrary";
 import type { SampleRecord } from "../storage/types";
 import { getEngine } from "../tracking/engine";
@@ -52,7 +53,8 @@ export function useRecorder({ word, durationMs, countdownStepMs, onFinished }: R
       setPhase("saving");
       const finalized = finalizeCapture(raw, {
         expectedHands: target.oneOrTwoHanded,
-        isStatic: STATIC_CATEGORIES.has(target.category),
+        // J and Z are drawn in the air: a take without movement gets the "little movement" warning.
+        isStatic: STATIC_CATEGORIES.has(target.category) && !isMotionLetter(target.id),
       });
       const outcome: RecorderResult = finalized.accepted
         ? { kind: "saved", sample: await library.addSample(target.id, finalized), wordId: target.id }

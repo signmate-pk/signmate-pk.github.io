@@ -1,4 +1,4 @@
-# SignBridge Exhibition Kit
+# SignMate Exhibition Kit
 
 **Breaking the silence, one sign at a time.**
 
@@ -20,7 +20,7 @@ the page.
 *(About 280 words at a calm speaking pace. Stage directions are in italics.)*
 
 **[0:00 Hook]**
-*Sign HELLO to the camera. The word appears and SignBridge says it out loud.*
+*Sign HELLO to the camera. The word appears and SignMate says it out loud.*
 "I just said hello without making a sound, and the computer understood me."
 
 **[0:10 Problem]**
@@ -29,7 +29,7 @@ doctor's office, a shop, or in an emergency, that gap can be serious. Human inte
 expensive, and most apps need the internet or only know the alphabet."
 
 **[0:30 Solution]**
-"SignBridge is a two-way translator that runs on an ordinary laptop with its webcam, completely
+"SignMate is a two-way translator that runs on an ordinary laptop with its webcam, completely
 offline."
 *Sign ME, GO, SCHOOL, TOMORROW, then hold both open palms toward the camera.*
 "It reads whole signs as I make them, builds the sentence, and turns it into natural English: 'I will
@@ -55,14 +55,14 @@ checks every recording as if it were new, it is **[from your Accuracy Test: XX %
 
 **[1:50 Close]**
 "There's an emergency button, a learning game for visitors, and a split-screen conversation mode.
-SignBridge: breaking the silence, one sign at a time. Want to try it?"
+SignMate: breaking the silence, one sign at a time. Want to try it?"
 
 ---
 
 ## 2. Live demo, step by step
 
 **Before visitors arrive**
-- Open SignBridge (`npm run preview`, then <http://localhost:5180>). Go to **Translate** and check that
+- Open SignMate (`npm run preview`, then <http://localhost:5180>). Go to **Translate** and check that
   the status pill says *GPU · 30 fps* (or close to it).
 - Press **P**: FPS should be about 30, and "Sign end → word" should be under 300 ms after a few signs.
 - Sign your 5 demo words once each (warm-up). Have the demo sentence ready: **ME GO SCHOOL TOMORROW**.
@@ -88,7 +88,7 @@ without anyone it resets itself. To leave, hold the top-right button for 2 s.
 | A word is not recognized | Sign it a little slower and bigger, facing the camera; the guidance banner says what is wrong. |
 | Many "?" | Better light on your hands (not behind you); step back so the shoulders are in view. |
 | FPS low | Plug in the charger (battery saver slows the GPU), close other apps, keep Camera quality on Auto. |
-| Camera stops | Unplug and replug: SignBridge reconnects by itself. |
+| Camera stops | Unplug and replug: SignMate reconnects by itself. |
 | Anything strange | Reload the page (F5). Everything is saved in the browser; nothing is lost. |
 
 ---
@@ -129,7 +129,7 @@ measured from the chest, features become a **word** (two recognizers vote), and 
 
 ## 4. The 8 questions judges are most likely to ask
 
-**1. How does SignBridge actually understand a sign?**
+**1. How does SignMate actually understand a sign?**
 It never looks at the video as pictures. Google's MediaPipe finds 21 points on each hand and the
 shoulders, face and arms, 30 times a second. We convert each moment into 133 numbers:
 - where each hand is relative to the chest and face, measured in shoulder widths;
@@ -212,7 +212,7 @@ Next steps:
 ## 5. Exhibition-day checklist
 
 **The day before**
-- [ ] `npm run build` on a computer with internet. Copy the whole `SignBridge` folder to the exhibition
+- [ ] `npm run build` on a computer with internet. Copy the whole `SignMate` folder to the exhibition
       laptop (or build there).
 - [ ] Import your latest `.signbridge` backup on the exhibition laptop. Keep a copy on a USB stick.
 - [ ] Recommended: import the asl-signs dataset too (README → *Training with the asl-signs dataset*),

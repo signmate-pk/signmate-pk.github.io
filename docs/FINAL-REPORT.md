@@ -1,4 +1,4 @@
-# SignBridge: final report (Step G)
+# SignMate: final report (Step G)
 
 _State on 2026-12-04. Every number below was measured on this computer. Where something is
 unfinished or uncertain, it says so._

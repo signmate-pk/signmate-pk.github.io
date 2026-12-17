@@ -13,7 +13,7 @@ import type { TrackingFrame } from "../tracking/types";
 import { FRAME_STRIDE, packFrame } from "../training/sampleFormat";
 import { ActivityTracker, emptyActivityFrame } from "./activity";
 import { recognizer } from "./client";
-import { decide, fewShotThreshold, type Decision, type WordScore } from "./combine";
+import { bestGuess, decide, fewShotThreshold, type Decision, type WordScore } from "./combine";
 import { EndGestureDetector, isEndGesturePose } from "./endGesture";
 import { fastDropAccepts, fastDropPlan } from "./fastDrop";
 import { defaultLiveLogSink, LOG_LEAD_FRAMES, type LiveLogSink, type LiveTrace, type PreviewNote, type TryNote } from "./liveLog";
@@ -67,6 +67,11 @@ export interface LiveOptions {
   minAgreement: number;
   cooldownMs: number;
   endGesture: boolean;
+  /**
+   * A sign still "?" after the retries adds its top-ranked word anyway, however low its score
+   * (combine.ts bestGuess). On for Translate and Conversation (useLiveTranslation.ts); off by default.
+   */
+  bestGuess?: boolean;
 }
 
 export interface LiveDecision {
@@ -446,6 +451,8 @@ export class LiveRecognizer {
           }
         }
       }
+      // Late start and fast drop above still get their chance to find a confident word first.
+      if (this.options.bestGuess) decision = bestGuess(decision, this.lastAccepted, this.options.cooldownMs, now);
       if (decision.kind === "accepted") this.lastAccepted = { wordId: decision.wordId, at: now };
       const live: LiveDecision = { decision, at: now, latencyMs: now - signEndedAt, inferenceMs };
       this.setState({ last: live, preview: null });

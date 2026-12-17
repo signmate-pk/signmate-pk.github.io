@@ -16,6 +16,7 @@ import { timingStats } from "../lib/stats";
 import { blendWeight, combineScores, decide, fewShotThreshold, networkBarShare } from "./combine";
 import { buildReport, outcomeOf, type TestOutcome } from "./evaluate";
 import { KnnIndex, makeTemplate } from "./knn";
+import { isLetterId, LETTER_IDS, letterPart, rankLetterSign } from "./letters";
 import { networkInput, networkScores, rankSign as rankWith, VARIANT_CUTS, type Ranking } from "./recognizer";
 import { chooseModel, retrainExamples, unseenBy, type ModelComparison } from "./retrain";
 import { signCore } from "./signCore";
@@ -63,6 +64,12 @@ for (const method of ["log", "info", "warn", "debug"] as const) {
 
 let db: SignBridgeDB | null = null;
 const index = new KnnIndex();
+/**
+ * Letters mode (letters.ts): the letters' recordings in an index of their own, each trimmed to its held
+ * handshape (J and Z: to their movement). Matched few-shot only: the network was trained on words.
+ * Train and the Accuracy Test keep using `index`.
+ */
+const letterIndex = new KnnIndex();
 let classifier: Classifier | null = null;
 let backend: string | null = null;
 let backendPromise: Promise<string | null> | null = null;
@@ -84,6 +91,9 @@ function status(): RecognizerStatus {
     message: stateMessage,
     words: index.wordIds.length,
     templates: index.templateCount,
+    letters: letterIndex.wordIds.length,
+    letterTemplates: letterIndex.templateCount,
+    lettersMissing: LETTER_IDS.filter((id) => !letterIndex.hasWord(id)).map((id) => id.slice(-1).toUpperCase()),
     modelClasses: classifier?.classes ?? [],
     modelLoading,
     modelAccuracy: classifier?.validationAccuracy ?? null,
@@ -112,6 +122,11 @@ function templatesFor(wordId: string, records: SampleRecord[]) {
   return planTemplates(records, DEFAULT_TEMPLATE_POLICY).map(({ record, factor }) => makeTemplate(wordId, record.id, extractFeatures(signCore(sequenceOf(record))), factor));
 }
 
+/** A letter's templates for Letters mode: the same recordings (personal-first), by their held part (J, Z: movement). */
+function letterTemplatesFor(wordId: string, records: SampleRecord[]) {
+  return planTemplates(records, DEFAULT_TEMPLATE_POLICY).map(({ record, factor }) => makeTemplate(wordId, record.id, extractFeatures(letterPart(wordId, sequenceOf(record))), factor));
+}
+
 /** Where the network votes: a starter network stays out of words matched by the user's own recordings. */
 const networkFor = (wordId: string) => networkVotes(classifier, personalCounts.get(wordId) ?? 0, DEFAULT_TEMPLATE_POLICY);
 
@@ -137,9 +152,14 @@ async function loadAll(): Promise<void> {
     else byWord.set(record.wordId, [record]);
   }
   index.clear();
+  letterIndex.clear();
   personalCounts.clear();
-  for (const [wordId, records] of byWord) index.setWord(wordId, templatesFor(wordId, records));
+  for (const [wordId, records] of byWord) {
+    index.setWord(wordId, templatesFor(wordId, records));
+    if (isLetterId(wordId)) letterIndex.setWord(wordId, letterTemplatesFor(wordId, records));
+  }
   index.calibrate();
+  letterIndex.calibrate();
 }
 
 async function loadWords(wordIds: string[]): Promise<void> {
@@ -148,9 +168,12 @@ async function loadWords(wordIds: string[]): Promise<void> {
     const word = await db.get("words", wordId);
     if (word?.builtIn) builtInWords.add(wordId);
     else builtInWords.delete(wordId);
-    index.setWord(wordId, templatesFor(wordId, await db.getAllFromIndex("samples", "byWord", wordId)));
+    const records = await db.getAllFromIndex("samples", "byWord", wordId);
+    index.setWord(wordId, templatesFor(wordId, records));
+    if (isLetterId(wordId)) letterIndex.setWord(wordId, letterTemplatesFor(wordId, records));
   }
   index.calibrate();
+  if (wordIds.some(isLetterId)) letterIndex.calibrate();
 }
 
 function ensureBackend(): Promise<string | null> {
@@ -195,6 +218,7 @@ function onLibraryNotice(notice: LibraryNotice): void {
     if (notice.type === "samples") await loadWords(notice.wordIds);
     else if (notice.type === "word-deleted") {
       index.removeWord(notice.wordId);
+      letterIndex.removeWord(notice.wordId);
       personalCounts.delete(notice.wordId);
     } else {
       await loadAll();
@@ -234,7 +258,8 @@ function rankSign(sign: SignInput, variants: boolean, excludeSampleId?: string, 
 }
 
 async function classify(id: number, sign: SignInput, variants: boolean): Promise<void> {
-  const { ranked, agreement, ms, windows } = await rankSign(sign, variants);
+  // Letters mode: the letters only, few-shot (letters.ts).
+  const { ranked, agreement, ms, windows } = options.alphabet ? rankLetterSign({ index: letterIndex, mirrored: options.mirrored }, sign, variants) : await rankSign(sign, variants);
   post({ type: "result", result: { id, ranked: ranked.slice(0, 5), agreement, ms, windows } });
 }
 

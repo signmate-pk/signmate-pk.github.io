@@ -14,7 +14,7 @@ export interface TestOutcome {
   sampleId: string;
   /** The mirrored (left-handed) version of the recording. */
   mirrored: boolean;
-  /** The word SignBridge would show, or null for "?". */
+  /** The word SignMate would show, or null for "?". */
   predicted: string | null;
   /** Its best guess, even below the threshold. */
   best: string | null;

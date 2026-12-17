@@ -274,6 +274,23 @@ describe("live recognition latency", () => {
     expect(await decided([...times(3, "drop"), ...times(20, "hold2"), "exit2", ...times(12, "drop")], true)).toEqual(["unsure"]);
   });
 
+  it("adds the best guess instead of a \"?\" when bestGuess is on (Translate and Conversation)", async () => {
+    fake.state.scoreOf = () => 0.3; // below every bar
+    const decided = async (bestGuessOn: boolean) => {
+      const live = new LiveRecognizer();
+      live.options = { ...live.options, bestGuess: bestGuessOn };
+      const decisions: { kind: string; wordId?: string }[] = [];
+      live.onDecision(({ decision }) => decisions.push({ kind: decision.kind, wordId: "wordId" in decision ? decision.wordId : undefined }));
+      live.start();
+      await play([...times(3, "drop"), ...times(30, "move"), ...times(holdFrames, "still")]);
+      await vi.advanceTimersByTimeAsync(500);
+      live.stop();
+      return decisions;
+    };
+    expect(await decided(false)).toEqual([{ kind: "unsure", wordId: undefined }]);
+    expect(await decided(true)).toEqual([{ kind: "accepted", wordId: "hello" }]);
+  });
+
   it("hands two-handed signs to the developer live log without changing any decision", async () => {
     const goingDown = (sign: SignInput) => {
       for (let i = 0; i < sign.frameCount; i += 1) {

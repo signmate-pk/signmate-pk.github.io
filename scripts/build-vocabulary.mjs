@@ -3,7 +3,7 @@
 //
 // Table format, one entry per line:   word | hands | synonym, synonym, ...
 //   hands: 1 = one-handed, 2 = two-handed (the usual ASL citation form).
-// The hands value is a starting hint only: SignBridge measures it from your own recordings and
+// The hands value is a starting hint only: SignMate measures it from your own recordings and
 // suggests a correction when they disagree. Synonyms feed the Text → Sign tokenizer (Phase 4).
 import { mkdir, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -564,7 +564,7 @@ const DAILY_WORDS = 510;
 
 // ------------------------------------------------------------------ Basic ASL
 //
-// The focused set SignBridge is trained and measured on: everyday words that have real training
+// The focused set SignMate is trained and measured on: everyday words that have real training
 // data, plus numbers 1–10 and the letters A–Z. Every other entry stays for Text → Sign
 // (fingerspelling fallback) and for words the user records. Where the data comes from:
 //   R = asl-signs Rerun Set (Kaggle sohier/461054610546105), CC0: may ship in the app
@@ -895,7 +895,7 @@ const vocabulary = {
   language: "ASL",
   languageName: "American Sign Language",
   note:
-    "oneOrTwoHanded is the usual handedness of the ASL citation form and only a starting hint: SignBridge measures it from your recordings. samplesCount and trained are filled in by the app. basic marks the Basic ASL set (words with training data, numbers 1–10, letters A–Z) and lists where its data comes from (dataSources). A word is only recognized once it has samples or a trained model: the basic flag alone never makes it recognizable.",
+    "oneOrTwoHanded is the usual handedness of the ASL citation form and only a starting hint: SignMate measures it from your recordings. samplesCount and trained are filled in by the app. basic marks the Basic ASL set (words with training data, numbers 1–10, letters A–Z) and lists where its data comes from (dataSources). A word is only recognized once it has samples or a trained model: the basic flag alone never makes it recognizable.",
   counts: { dailyWords: DAILY_WORDS, letters: 26, numbers: 11, total: entries.length, basic: plan.basic.size, basicWords: plan.words, basicFromRerun: plan.rerun },
   dataSources: Object.fromEntries(Object.values(DATA_SOURCES).map(({ id, ...rest }) => [id, rest])),
   categories,

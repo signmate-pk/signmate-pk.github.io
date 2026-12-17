@@ -23,6 +23,8 @@ export interface Settings extends EngineSettings {
   recognitionThreshold: number;
   /** Recognition: also match signs made with the other hand (left-handed signers). */
   mirroredSigning: boolean;
+  /** Recognition: everyday words, or fingerspelled letters A–Z (recognition/letters.ts). */
+  signSet: "words" | "letters";
   /** Sentence: pause without signing that closes the sentence. */
   sentencePauseMs: number;
   /** Sentence: both open palms toward the camera closes the sentence. */
@@ -62,6 +64,7 @@ export const DEFAULT_SETTINGS: Settings = {
   // (DEFAULT_THRESHOLD and DEFAULT_SENTENCE_PAUSE_MS live in config/engine.ts.)
   recognitionThreshold: DEFAULT_THRESHOLD,
   mirroredSigning: true,
+  signSet: "words",
   sentencePauseMs: DEFAULT_SENTENCE_PAUSE_MS,
   endGesture: true,
   autoSpeak: false,
@@ -89,6 +92,7 @@ const CHOICES: Partial<Record<keyof Settings, readonly unknown[]>> = {
   sentencePauseMs: SENTENCE_PAUSE_CHOICES,
   speechRate: SPEECH_RATE_CHOICES,
   subtitleLanguage: ["off", "ur"],
+  signSet: ["words", "letters"],
 };
 
 const STORAGE_KEY = "signbridge.settings.v1";

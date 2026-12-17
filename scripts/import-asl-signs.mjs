@@ -3,9 +3,9 @@
  * npm run import:asl-signs -- <path to the unzipped asl-signs folder, or its Rerun Set folder> [options]
  *
  * Converts Google's Kaggle "asl-signs" dataset (Isolated Sign Language Recognition, train.csv) or its
- * Rerun Set (CC0, labels.parqet; files not downloaded yet are skipped) into a SignBridge
- * backup file: the recordings of every sign that is also in SignBridge's vocabulary, from as many
- * different signers as possible. Then in SignBridge: Train → Import → choose the file → Merge, and
+ * Rerun Set (CC0, labels.parqet; files not downloaded yet are skipped) into a SignMate
+ * backup file: the recordings of every sign that is also in SignMate's vocabulary, from as many
+ * different signers as possible. Then in SignMate: Train → Import → choose the file → Merge, and
  * Retrain.
  *
  * Options:
@@ -121,12 +121,12 @@ try {
   const thin = report.words.filter((w) => w.imported < Math.min(5, options.perWord));
   if (thin.length) console.log(`Fewer than 5 recordings: ${thin.map((w) => `${w.word} (${w.imported})`).join(", ")}`);
   if (report.unmatched.length) {
-    console.log(`\nNot in SignBridge's vocabulary (${report.unmatched.length}, use --add-missing to add them):`);
+    console.log(`\nNot in SignMate's vocabulary (${report.unmatched.length}, use --add-missing to add them):`);
     console.log(`  ${report.unmatched.join(", ")}`);
   }
   console.log(`\nWrote ${target} (${(backup.size / 1024 / 1024).toFixed(1)} MB) in ${((Date.now() - started) / 1000).toFixed(0)} s`);
   console.log(`Details: ${reportPath}`);
-  console.log("\nNext: SignBridge → Train → Import → choose the file → Merge into my library → Retrain.");
+  console.log("\nNext: SignMate → Train → Import → choose the file → Merge into my library → Retrain.");
 } finally {
   await server.close();
 }

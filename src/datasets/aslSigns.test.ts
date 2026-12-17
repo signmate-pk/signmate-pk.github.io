@@ -49,7 +49,7 @@ describe("train.csv", () => {
   });
 });
 
-describe("matching dataset signs to SignBridge words", () => {
+describe("matching dataset signs to SignMate words", () => {
   const { matches, unmatched } = matchSigns(["dog", "puppy", "mom", "hesheit", "minemy", "thankyou", "haveto", "TV", "zebra"], VOCABULARY.entries);
   const found = Object.fromEntries(matches.map((m) => [m.sign, `${m.wordId}:${m.how}`]));
 
@@ -161,7 +161,7 @@ function recordingRows(options: { frames?: number; label?: "left_hand" | "right_
   return rows;
 }
 
-describe("one recording → SignBridge frames", () => {
+describe("one recording → SignMate frames", () => {
   it("keeps time, shape and hands, and drops the face", () => {
     const capture = captureFromRows(recordingRows(), { aspect: 0.75, fps: 30 });
     expect(capture.frameCount).toBe(40);
@@ -266,7 +266,7 @@ describe("reading the dataset's Parquet files", () => {
   });
 });
 
-describe("the whole import → a SignBridge backup", () => {
+describe("the whole import → a SignMate backup", () => {
   const recordings = [
     ...["1", "2", "3"].flatMap((participant, p) =>
       [0, 1].map((k) => ({ sign: "dog", participant, sequenceId: `${10 + p * 2 + k}`, rows: recordingRows({ offset: p * 0.01 + k * 0.005 }) })),

@@ -25,3 +25,18 @@ export const EMPTY_LIBRARY_NOTICE: EmptyLibraryNotice = {
 export function emptyLibraryNotice(status: Pick<RecognizerStatus, "state" | "templates">): EmptyLibraryNotice | null {
   return status.state === "ready" && status.templates === 0 ? EMPTY_LIBRARY_NOTICE : null;
 }
+
+/** Letters mode (letters.ts) with no letter recordings: no letter could ever be recognized. */
+export const EMPTY_LETTERS_NOTICE: EmptyLibraryNotice = {
+  title: "No letters loaded yet",
+  why: "Letters mode compares the handshape you hold with recorded letters. This browser has none, so it cannot recognize a letter yet.",
+  steps: [
+    "Load a sign library with letters: open the Training Studio, choose Import, pick a .signbridge file, then Merge.",
+    "Or record the letters yourself: 3 to 5 samples of each in the Training Studio (Alphabet).",
+  ],
+};
+
+/** The notice for Letters mode, or null when letters are loaded (or still loading, or failed). */
+export function emptyLettersNotice(status: Pick<RecognizerStatus, "state" | "letterTemplates">): EmptyLibraryNotice | null {
+  return status.state === "ready" && status.letterTemplates === 0 ? EMPTY_LETTERS_NOTICE : null;
+}

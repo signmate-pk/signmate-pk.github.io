@@ -2,7 +2,7 @@
 /**
  * npm run datasets:build -- [--datasets <folder>] [--only rerun,wlasl,alphabet] [--per-word 200]
  *
- * Turns the downloaded datasets into one training store, SignBridge samples with where each came
+ * Turns the downloaded datasets into one training store, SignMate samples with where each came
  * from, who signed it and whether its licence lets it ship:
  *
  *   asl-signs-rerun/ (labels.parqet + Parquet landmarks, CC0)   → processed/store/asl-signs-rerun.ndjson

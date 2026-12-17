@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-/** SignBridge mark: a bridge whose cables double as raised fingers. */
+/** SignMate mark: a bridge whose cables double as raised fingers. */
 export function Logo({ size = 32 }: { size?: number }) {
   const gradient = useId();
   return (

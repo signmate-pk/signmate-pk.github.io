@@ -231,3 +231,21 @@ export function decide(ranked: WordScore[], agreement: number, options: Decision
   }
   return { kind: "accepted", wordId: best.wordId, confidence: best.score, top };
 }
+
+/**
+ * Best guess (the owner's choice, 2026-12-17): an unsure decision becomes its top-ranked word, however
+ * low its score, so live translation adds a word instead of "?". The repeat rule still applies. Only
+ * "no-match" (nothing ranked) stays "?". Offline tools and the Accuracy Test keep decide() as it is.
+ */
+export function bestGuess(
+  decision: Decision,
+  lastAccepted: { wordId: string; at: number } | null,
+  cooldownMs: number,
+  now: number,
+): Decision {
+  if (decision.kind !== "unsure") return decision;
+  const best = decision.top[0];
+  if (!best) return decision;
+  const repeat = lastAccepted !== null && lastAccepted.wordId === best.wordId && now - lastAccepted.at < cooldownMs;
+  return { kind: repeat ? "repeat" : "accepted", wordId: best.wordId, confidence: best.score, top: decision.top };
+}

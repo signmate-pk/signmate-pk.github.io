@@ -2,7 +2,7 @@
  * Importer for Google's "asl-signs" dataset (Kaggle: Isolated Sign Language Recognition): real ASL
  * recordings of 250 everyday signs by many Deaf signers, already as MediaPipe landmarks.
  *
- * It turns the recordings of the signs that are also in SignBridge's vocabulary into SignBridge
+ * It turns the recordings of the signs that are also in SignMate's vocabulary into SignMate
  * samples, the same 190-numbers-per-frame format the Training Studio records, and packs them into a
  * normal .signbridge backup (Train → Import → Merge). Afterwards, Retrain: the network then learns
  * from many signers instead of one.
@@ -95,7 +95,7 @@ export async function readDatasetIndex(files: DatasetFiles): Promise<{ entries: 
   return { entries: entriesFromLabels(rows), layout: "labels.parqet" };
 }
 
-// ------------------------------------------------------------------ dataset signs → SignBridge words
+// ------------------------------------------------------------------ dataset signs → SignMate words
 
 /** Lower case, letters and digits only: "thank you" = "thankyou" = "Thank-You". */
 export function normalizeName(name: string): string {
@@ -103,7 +103,7 @@ export function normalizeName(name: string): string {
 }
 
 /**
- * Dataset sign names that are compounds of an English word SignBridge has, and are the same ASL sign.
+ * Dataset sign names that are compounds of an English word SignMate has, and are the same ASL sign.
  * Used only when the target exists in the vocabulary. Checked on Lifeprint (ASL University) on
  * 2026-12-03; OWIE and POTTY have no dictionary entry, so they are also checked against the WLASL
  * clips of PAIN and BATHROOM in the data (docs/STEP-D-EVIDENCE.md).
@@ -133,7 +133,7 @@ export interface SignMatch {
 const MATCH_RANK: Record<SignMatch["how"], number> = { word: 0, alias: 1, synonym: 2 };
 
 /**
- * Finds the SignBridge word for each dataset sign: by the word itself, by an alias, or by a synonym.
+ * Finds the SignMate word for each dataset sign: by the word itself, by an alias, or by a synonym.
  * When two dataset signs reach the same word (DOG and PUPPY → dog, whose synonyms include "puppy"),
  * only the best match is kept: they are different ASL signs and must not be mixed into one word.
  */
@@ -183,7 +183,7 @@ export function matchSigns(signs: readonly string[], entries: readonly Vocabular
   return { matches: [...best.values()].sort((a, b) => a.sign.localeCompare(b.sign)), unmatched: unmatched.sort() };
 }
 
-// ------------------------------------------------------------------ one recording → SignBridge frames
+// ------------------------------------------------------------------ one recording → SignMate frames
 
 export interface LandmarkRow {
   frame: number;
@@ -197,7 +197,7 @@ export interface LandmarkRow {
 
 const toNumber = (value: unknown): number => (value === null || value === undefined ? Number.NaN : Number(value));
 
-/** Reads one recording's Parquet file (face rows are dropped: SignBridge uses hands and body). */
+/** Reads one recording's Parquet file (face rows are dropped: SignMate uses hands and body). */
 export async function readLandmarkRows(file: ArrayBuffer, compressors?: Compressors): Promise<LandmarkRow[]> {
   const rows = await parquetReadObjects({ file, columns: ["frame", "type", "landmark_index", "x", "y", "z"], compressors });
   const out: LandmarkRow[] = [];
@@ -237,7 +237,7 @@ function poseFinite(pose: Float32Array | null, index: number): boolean {
 }
 
 /**
- * One asl-signs recording → a SignBridge raw capture, in the live engine's conventions: unmirrored
+ * One asl-signs recording → a SignMate raw capture, in the live engine's conventions: unmirrored
  * image coordinates, hands in the person's anatomical left/right slots. Each hand is assigned to the
  * nearer body wrist (as the live tracker does), whatever the dataset labelled it.
  */
@@ -319,7 +319,7 @@ export function captureFromRows(rows: readonly LandmarkRow[], options: ConvertOp
 
 /**
  * Most people sign with the right hand. A one-handed recording made with the left hand is mirrored,
- * so every template is right-dominant; left-handed visitors are still recognized through SignBridge's
+ * so every template is right-dominant; left-handed visitors are still recognized through SignMate's
  * mirrored matching. Two-handed recordings are left as they are.
  */
 export function rightDominant(capture: RawCapture): { capture: RawCapture; mirrored: boolean } {
@@ -423,12 +423,12 @@ export interface ImportOptions {
    */
   aspect: number | "auto" | "per-signer";
   fps: number;
-  /** Also add the dataset's signs that SignBridge does not have, as new words. */
+  /** Also add the dataset's signs that SignMate does not have, as new words. */
   addMissing: boolean;
   seed: number;
   /** Start of every sample id (default "asl-signs"; the Rerun Set uses "asl-signs-rerun"). */
   idPrefix?: string;
-  /** Only these SignBridge words (e.g. the Basic ASL set); default: every matched word. */
+  /** Only these SignMate words (e.g. the Basic ASL set); default: every matched word. */
   onlyWords?: ReadonlySet<string>;
 }
 
@@ -505,7 +505,7 @@ async function downloadedOnly(files: DatasetFiles, entries: TrainEntry[]): Promi
 }
 
 /**
- * Converts the dataset's recordings of SignBridge's words into samples. `onProgress` gets
+ * Converts the dataset's recordings of SignMate's words into samples. `onProgress` gets
  * (words done, words total). buildAslSignsBackup packs the result into a .signbridge backup.
  */
 export async function collectAslSignsSamples(

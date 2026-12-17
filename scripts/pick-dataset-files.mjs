@@ -7,7 +7,7 @@
  * of files worth downloading: the words in the plan, a few recordings each, from as many different
  * signers as possible. Nothing is downloaded here.
  *
- * Folder layout under --root (default: a "datasets" folder next to the SignBridge folder):
+ * Folder layout under --root (default: a "datasets" folder next to the SignMate folder):
  *   asl-signs-rerun/labels.parqet          → asl-signs-rerun/_wanted.txt
  *   asl-signs-train/train.csv              → asl-signs-train/_wanted.txt
  *   wlasl/WLASL_v0.3.json + missing.txt    → wlasl/_wanted.txt and wlasl/_clips.json (frame ranges)

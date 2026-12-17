@@ -26,12 +26,12 @@ export const PROBLEM_FACTS: readonly Fact[] = [
 export const RESULTS: readonly Fact[] = [
   { value: "77.2%", label: "first guess right", detail: "on people it never saw during training (50 everyday words)" },
   { value: "86.8%", label: "right word in its top 3", detail: "same test, same people" },
-  { value: "99%", label: "of the words it shows are right", detail: "when unsure it shows “?” instead (28.7% shown right, 0.3% wrong)" },
+  { value: "99%", label: "of its sure answers are right", detail: "it is sure of 29% of signs (28.7% right, 0.3% wrong); for the rest it shows its best guess" },
   { value: "≈ 43 ms", label: "for the AI's full decision", detail: "once a sign has ended, on the development laptop" },
 ];
 
 export const RESULTS_LIMITS =
-  "For people it has never seen, SignMate shows a word for about 3 in 10 signs and asks “?” for the rest, and the 80% first-guess goal is not reached yet. Recording 3–5 of your own signs per word raises it (about 80% in our simulation).";
+  "For people it has never seen, SignMate is sure of about 3 in 10 signs and shows its less reliable best guess for the rest, and the 80% first-guess goal is not reached yet. Recording 3–5 of your own signs per word raises it (about 80% in our simulation).";
 
 export const RESULTS_METHOD =
   "Measured on 6 December 2026 with recordings from the Kaggle “ASL Isolated Sign Recognition Rerun Set”, tested only on signers the network was never trained on. Full method in docs/FINAL-REPORT.md.";

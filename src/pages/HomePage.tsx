@@ -98,7 +98,7 @@ export const STEPS: readonly { icon: ReactNode; title: string; text: string }[] 
   {
     icon: <Volume2 aria-hidden="true" />,
     title: "You read it and hear it",
-    text: "Signs join into a sentence in plain English, shown in large text and spoken aloud. Unsure signs show a “?” instead of a guess.",
+    text: "Signs join into a sentence in plain English, shown in large text and spoken aloud. When unsure, it adds its best guess: Undo takes a wrong word back out.",
   },
 ];
 

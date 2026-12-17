@@ -1,4 +1,4 @@
-// Prepares public/ so SignBridge runs 100% offline. Runs automatically before `npm run dev` and
+// Prepares public/ so SignMate runs 100% offline. Runs automatically before `npm run dev` and
 // `npm run build`; run it by hand with `npm run setup`.
 //
 //  1. Copies MediaPipe's WebAssembly runtime from node_modules into public/mediapipe/wasm.
@@ -129,6 +129,6 @@ try {
   for (const model of MODELS) await ensureModel(model);
   log("Offline assets ready.");
 } catch (error) {
-  console.error(`\nSignBridge setup failed:\n  ${error.message}\n`);
+  console.error(`\nSignMate setup failed:\n  ${error.message}\n`);
   process.exit(1);
 }

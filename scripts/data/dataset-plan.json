@@ -1,5 +1,5 @@
 {
-  "note": "Which recordings to download for SignBridge's Basic ASL starter data. Budget about 10 GB in total. Read by scripts/pick-dataset-files.mjs.",
+  "note": "Which recordings to download for SignMate's Basic ASL starter data. Budget about 10 GB in total. Read by scripts/pick-dataset-files.mjs.",
   "seed": 1,
   "aslSignsRerun": {
     "source": "kaggle dataset sohier/461054610546105 (ASL Isolated Sign Recognition Rerun Set)",

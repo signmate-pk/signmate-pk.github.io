@@ -113,7 +113,7 @@ export interface WlaslGlosses {
 }
 
 /**
- * WLASL gloss → SignBridge word. Words and numbers are matched like the asl-signs signs but never to a
+ * WLASL gloss → SignMate word. Words and numbers are matched like the asl-signs signs but never to a
  * letter ("i" is the pronoun I, not the letter I); the planned letter glosses go to their letter.
  */
 export function wlaslGlossMap(glosses: WlaslGlosses, entries: readonly VocabularyEntry[]): Map<string, string> {

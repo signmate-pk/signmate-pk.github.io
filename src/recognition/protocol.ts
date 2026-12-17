@@ -23,6 +23,8 @@ export type LibraryNotice =
 export interface RecognizerOptions {
   /** Also match mirrored (left-handed) versions of every recording. */
   mirrored: boolean;
+  /** Letters mode: classify signs as fingerspelled letters only, not words (letters.ts). */
+  alphabet?: boolean;
 }
 
 export interface SignInput {
@@ -49,6 +51,11 @@ export interface RecognizerStatus {
   message?: string;
   words: number;
   templates: number;
+  /** Letters mode: letters with recordings, and their recordings (letters.ts). */
+  letters: number;
+  letterTemplates: number;
+  /** Letters with no recording yet, e.g. ["J", "Z"]: they cannot be recognized until recorded. */
+  lettersMissing: string[];
   /** Words the trained network knows (empty = no network yet). */
   modelClasses: string[];
   /** True while the saved network is still loading in the background (the few-shot matcher already works). */

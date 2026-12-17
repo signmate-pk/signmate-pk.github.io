@@ -25,15 +25,18 @@ export function useLiveTranslation(): void {
   const settings = useSettings();
 
   useEffect(() => {
+    const letters = settings.signSet === "letters";
     live.options = {
       threshold: settings.recognitionThreshold,
       minAgreement: MIN_AGREEMENT,
-      cooldownMs: REPEAT_COOLDOWN_MS,
+      // Spelled words repeat letters (HELLO, BILL): each held letter counts, however soon after the last.
+      cooldownMs: letters ? 0 : REPEAT_COOLDOWN_MS,
       endGesture: settings.endGesture,
+      bestGuess: true, // add the top word even when unsure; "?" only when nothing matched
     };
     sentences.pauseMs = settings.sentencePauseMs;
-    recognizer.setOptions({ mirrored: settings.mirroredSigning });
-  }, [settings.recognitionThreshold, settings.endGesture, settings.sentencePauseMs, settings.mirroredSigning]);
+    recognizer.setOptions({ mirrored: settings.mirroredSigning, alphabet: letters });
+  }, [settings.recognitionThreshold, settings.endGesture, settings.sentencePauseMs, settings.mirroredSigning, settings.signSet]);
 
   useEffect(() => {
     live.start();

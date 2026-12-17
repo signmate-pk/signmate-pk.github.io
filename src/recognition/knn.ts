@@ -224,6 +224,19 @@ function heapReplaceTop(cost: Float64Array, pair: Int32Array, size: number, valu
   pair[i] = id;
 }
 
+/**
+ * Each word's best distance → probabilities that add up to 1 (softmax, temperature 0.25 × the
+ * reference distance). Shared by classify() and by Letters mode, which merges two searches of the same
+ * index (letters.ts).
+ */
+export function softmaxOfDistances(distances: readonly number[], reference: number): number[] {
+  const temperature = 0.25 * reference;
+  const minimum = Math.min(...distances);
+  const weights = distances.map((distance) => Math.exp(-(distance - minimum) / temperature));
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  return weights.map((weight) => weight / total);
+}
+
 /** 1 up to the reference distance, falling to 0 at three times the reference. */
 export function closenessOf(distance: number, reference: number): number {
   return Math.min(1, Math.max(0, (3 * reference - distance) / (2 * reference)));
@@ -428,10 +441,11 @@ export class KnnIndex {
   /**
    * Classifies a sign. Pass several versions of the same sign (e.g. the sign and its mirror image for
    * left-handed signers): each word keeps the best match over all of them. `excludeSampleId` leaves
-   * one recording out (the Accuracy Test checks each recording as if it were new).
+   * one recording out (the Accuracy Test checks each recording as if it were new). `include` limits the
+   * search to some of the words (Letters mode matches still and moving letters apart, letters.ts).
    */
-  classify(rawQueries: Float32Array[], excludeSampleId?: string): KnnResult {
-    const all = this.all;
+  classify(rawQueries: Float32Array[], excludeSampleId?: string, include?: (wordId: string) => boolean): KnnResult {
+    const all = include ? this.all.filter((template) => include(template.wordId)) : this.all;
     if (all.length === 0 || rawQueries.length === 0) return { words: [], reference: this.reference };
     const queries = rawQueries.map(scaleFeatures);
 
@@ -483,20 +497,16 @@ export class KnnIndex {
     }
 
     // 3. Distances → probabilities (softmax) and absolute closeness.
-    const temperature = 0.25 * this.reference;
     const entries = [...bestByWord.entries()].filter(([, d]) => Number.isFinite(d));
-    const minimum = Math.min(...entries.map(([, d]) => d));
-    let total = 0;
-    const weights = entries.map(([wordId, distance]) => {
-      const weight = Math.exp(-(distance - minimum) / temperature);
-      total += weight;
-      return { wordId, distance, weight };
-    });
-    const words = weights
-      .map(({ wordId, distance, weight }) => ({
+    const probabilities = softmaxOfDistances(
+      entries.map(([, distance]) => distance),
+      this.reference,
+    );
+    const words = entries
+      .map(([wordId, distance], i) => ({
         wordId,
         distance,
-        probability: weight / total,
+        probability: probabilities[i],
         closeness: this.closenessFor(wordId, rawByWord.get(wordId) ?? distance, excludeSampleId),
         ...(this.othersOnly(wordId) ? { othersOnly: true as const } : {}),
         ...(this.twoHanded(wordId) ? { twoHanded: true as const } : {}),

@@ -68,7 +68,7 @@ describe("the training data store", () => {
   });
 });
 
-describe("WLASL glosses → SignBridge words", () => {
+describe("WLASL glosses → SignMate words", () => {
   const map = wlaslGlossMap(plan.wlasl.glosses, entries);
 
   it("maps words, numbers and the planned letters", () => {

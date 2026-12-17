@@ -3,7 +3,7 @@
  * npm run local:wlasl -- [--datasets <folder>] [--out <file.signbridge>]
  *
  * LOCAL USE ONLY. Turns the WLASL recordings (processed/store/wlasl.ndjson: help, name, you, me, want,
- * the numbers, J …) into a SignBridge backup the owner imports into their OWN library on this
+ * the numbers, J …) into a SignMate backup the owner imports into their OWN library on this
  * computer (Training Studio → Import → "Merge into my library"). WLASL's licence (C-UDA) forbids
  * redistribution, so:
  *   - the file is written outside the project folder (default <datasets>/local-only/), never into
@@ -70,7 +70,7 @@ try {
       "",
       `${path.basename(out)}: ${samples.length} WLASL recordings of ${words.length} words (hand and body landmarks only).`,
       "WLASL's licence (C-UDA) forbids redistribution. Use it on this computer only:",
-      "SignBridge > Train > Import > choose this file > Merge into my library.",
+      "SignMate > Train > Import > choose this file > Merge into my library.",
       "",
       "After importing, your own backups (Export backup) contain these recordings too:",
       "keep those backups private as well.",

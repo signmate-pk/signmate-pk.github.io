@@ -3,10 +3,11 @@ import { useSyncExternalStore } from "react";
 import { routeHref } from "../../app/router";
 import { recognizer } from "../../recognition/client";
 import type { WordScore } from "../../recognition/combine";
-import { emptyLibraryNotice } from "../../recognition/emptyLibrary";
+import { emptyLettersNotice, emptyLibraryNotice } from "../../recognition/emptyLibrary";
 import { live } from "../../recognition/live";
+import { useSettings } from "../../state/settings";
 import { library } from "../../storage/useLibrary";
-import { ConfidenceBar } from "../ui";
+import { SignSetToggle } from "./SignSetToggle";
 
 const wordName = (wordId: string) => (library.getWord(wordId)?.word ?? wordId).toUpperCase();
 const percent = (value: number) => `${Math.round(value * 100)}%`;
@@ -20,8 +21,6 @@ function Guesses({ items, label }: { items: readonly WordScore[]; label: string 
         {items.slice(0, 3).map((item) => (
           <li key={item.wordId} className="guess">
             <span className="guess__word">{wordName(item.wordId)}</span>
-            <ConfidenceBar value={item.score} color="var(--accent)" label={`${wordName(item.wordId)} confidence`} />
-            <span className="guess__value">{percent(item.score)}</span>
           </li>
         ))}
       </ol>
@@ -29,12 +28,13 @@ function Guesses({ items, label }: { items: readonly WordScore[]; label: string 
   );
 }
 
-/** The current word with its confidence and the top 3 guesses. */
+/** The current word (the best guess, however low its score) and the top 3 guesses, without percentages. */
 export function PredictionCard() {
   const state = useSyncExternalStore(live.subscribe, live.getState);
   const status = useSyncExternalStore(recognizer.subscribe, recognizer.getStatus);
+  const letters = useSettings().signSet === "letters";
   const recent = state.last;
-  const empty = emptyLibraryNotice(status);
+  const empty = letters ? emptyLettersNotice(status) : emptyLibraryNotice(status);
 
   let body;
   if (status.state === "error") {
@@ -77,28 +77,24 @@ export function PredictionCard() {
     );
   } else if (recent) {
     const { decision } = recent;
-    const accepted = decision.kind === "accepted" || decision.kind === "repeat";
+    // Show a word even when unsure: the best guess, however low its score. "?" only when nothing matched.
+    const shownWordId = decision.kind === "unsure" ? decision.top[0]?.wordId : decision.wordId;
     body = (
       <>
-        <div className={`prediction__word${accepted ? "" : " prediction__word--unsure"}`} aria-live="polite">
-          {accepted ? wordName(decision.wordId) : <HelpCircle aria-label="Not sure" />}
+        <div className={`prediction__word${shownWordId ? "" : " prediction__word--unsure"}`} aria-live="polite">
+          {shownWordId ? wordName(shownWordId) : <HelpCircle aria-label="Not sure" />}
         </div>
-        <div className="prediction__confidence">
-          <ConfidenceBar value={decision.confidence} color={accepted ? "var(--accent)" : "var(--warn)"} label="Confidence" />
-          <span>{percent(decision.confidence)}</span>
-        </div>
-        {decision.kind === "unsure" && (
-          <p className="prediction__note">
-            {decision.reason === "unstable"
-              ? "Not sure: the sign looked different at its start and end. Try again."
-              : decision.reason === "no-match"
-                ? "This did not look like any recorded sign."
-                : "Not sure enough to add it. Best guesses:"}
-          </p>
-        )}
+        {decision.kind === "unsure" && !shownWordId && <p className="prediction__note">This did not look like any recorded sign.</p>}
         {decision.kind === "repeat" && <p className="prediction__note">Same word again too quickly: not added twice.</p>}
         <Guesses items={decision.top} label="Top 3" />
       </>
+    );
+  } else if (letters) {
+    body = (
+      <div className="prediction__empty">
+        <strong>Ready. Spell with your hand.</strong>
+        <span className="muted">Hold each letter still for a moment, then move to the next. Letters in a row join into one word.</span>
+      </div>
     );
   } else {
     body = (
@@ -109,15 +105,30 @@ export function PredictionCard() {
     );
   }
 
+  const latency = recent ? `${Math.round(recent.latencyMs)} ms after the sign · ` : "";
   return (
     <section className="card prediction" aria-labelledby="prediction-title">
       <header className="card__header">
-        <h2 id="prediction-title">Recognized sign</h2>
-        {recent && <span className="badge">{Math.round(recent.latencyMs)} ms after the sign</span>}
+        <h2 id="prediction-title">{letters ? "Recognized letter" : "Recognized sign"}</h2>
+        <SignSetToggle />
       </header>
       {body}
-      {status.state === "ready" && status.templates > 0 && (
+      {status.state === "ready" && letters && status.letterTemplates > 0 && (
         <p className="card__footnote">
+          {latency}
+          {status.letters} letters · {status.letterTemplates} samples · matched by the handshape you hold (J and Z by their movement)
+          {status.lettersMissing.length > 0 && (
+            <>
+              {" "}
+              · <a href={routeHref("train", { word: `letter-${status.lettersMissing[0].toLowerCase()}` })}>Record {status.lettersMissing.join(", ")}</a> to recognize{" "}
+              {status.lettersMissing.length === 1 ? "it" : "them"}
+            </>
+          )}
+        </p>
+      )}
+      {status.state === "ready" && !letters && status.templates > 0 && (
+        <p className="card__footnote">
+          {latency}
           {status.words} words · {status.templates} samples ·{" "}
           {status.modelClasses.length > 0
             ? `network trained on ${status.modelClasses.length} words${status.modelAccuracy !== null ? ` (${percent(status.modelAccuracy)} on held-out samples)` : ""}`

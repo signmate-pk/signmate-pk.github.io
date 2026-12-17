@@ -1,8 +1,8 @@
-# SignBridge
+# SignMate
 
 **Breaking the silence, one sign at a time.**
 
-SignBridge is a real-time, two-way sign language translator that runs entirely in the browser, on the
+SignMate is a real-time, two-way sign language translator that runs entirely in the browser, on the
 laptop's own webcam, with no internet connection and no server. It learns signs from your own recorded
 samples, so it works with any sign language.
 
@@ -64,7 +64,7 @@ Then open <http://localhost:5180> in Chrome and click **Allow** when it asks for
 
 ## Offline setup (exhibition Wi-Fi cannot be trusted)
 
-After setup, SignBridge makes **no network requests at all**. Everything it needs is in this folder:
+After setup, SignMate makes **no network requests at all**. Everything it needs is in this folder:
 
 | What | Where | Source |
 |---|---|---|
@@ -78,7 +78,7 @@ model is taken from a local folder if you name one (`npm run setup -- --from D:\
 downloaded once from Google's official MediaPipe storage.
 
 **Moving to the exhibition laptop:** run `npm run build` on a computer with internet, then copy the whole
-`SignBridge` folder (including `node_modules` and `dist`) to the exhibition laptop and run
+`SignMate` folder (including `node_modules` and `dist`) to the exhibition laptop and run
 `npm run preview` there. No internet needed. Your recorded signs live in the browser, not in the folder:
 move them with **Export backup / Import** (below).
 
@@ -100,7 +100,7 @@ synonym; on the right is the selected word with the camera.
 5. **Repeat** until the word has 5 samples (adjustable: 3, 5, 8 or 10). More samples from more people
    means better recognition later. Vary your speed and position slightly between samples.
 6. **Bulk record** to go fast: filter the list (for example one category), press *Bulk record* and
-   SignBridge goes through every word that still needs samples, hands-free. Keys: **Space**
+   SignMate goes through every word that still needs samples, hands-free. Keys: **Space**
    pause/resume, **S** skip, **Backspace** redo the last sample, **Esc** stop.
 
 **Progress dashboard:** *Words ready* counts words with enough samples. *Weak words*, flagged in red,
@@ -108,14 +108,14 @@ have fewer than 3 samples or too many poor ones; filter by **Weak** to fix them 
 fills in once the recognizer is trained (Phase 3).
 
 **One or two hands:** each word starts with the usual handedness of its ASL citation form. After 3
-samples SignBridge measures what you actually do; if it disagrees, it offers to correct the word.
+samples SignMate measures what you actually do; if it disagrees, it offers to correct the word.
 
 ## Training with the asl-signs dataset (Kaggle)
 
 Recognition trained only on your own recordings knows one signer. Google's **asl-signs** dataset (the
 Kaggle competition *Isolated Sign Language Recognition*) has recordings of 250 everyday ASL signs by
-many Deaf signers, and they are already MediaPipe hand and body points, the same tracker SignBridge
-uses. `npm run import:asl-signs` turns the signs SignBridge also has into ordinary SignBridge samples:
+many Deaf signers, and they are already MediaPipe hand and body points, the same tracker SignMate
+uses. `npm run import:asl-signs` turns the signs SignMate also has into ordinary SignMate samples:
 - from as many different signers as possible;
 - checked by the same quality check as your own recordings;
 - packed into a backup file you import.
@@ -129,12 +129,12 @@ uses. `npm run import:asl-signs` turns the signs SignBridge also has into ordina
    ```
    npm run import:asl-signs -- D:\datasets\asl-signs
    ```
-   This writes `asl-signs-import.signbridge` (and a `.report.json`) in the SignBridge folder. It prints:
-   - how many signs matched SignBridge words;
+   This writes `asl-signs-import.signbridge` (and a `.report.json`) in the SignMate folder. It prints:
+   - how many signs matched SignMate words;
    - how many recordings were imported per word;
    - the measured video shape;
-   - which dataset signs SignBridge does not have.
-3. **Import it:** SignBridge → **Train** → **Import** → choose the file → **Merge into my library**.
+   - which dataset signs SignMate does not have.
+3. **Import it:** SignMate → **Train** → **Import** → choose the file → **Merge into my library**.
    Your own recordings stay. Importing the same file again adds nothing.
 4. **Retrain** (the network now learns from many signers), then run the **Accuracy Test**: its numbers
    are now measured across different people, which is the honest figure for judges.
@@ -149,7 +149,7 @@ uses. `npm run import:asl-signs` turns the signs SignBridge also has into ordina
 | `--seed <n>` | 1 | Picks a different set of recordings |
 
 How it works (`src/datasets/aslSigns.ts`, unit-tested):
-- **Matching:** a dataset sign matches a SignBridge word by the word itself ("thankyou" = "thank you"),
+- **Matching:** a dataset sign matches a SignMate word by the word itself ("thankyou" = "thank you"),
   by a synonym ("mom" → mother), or by a known alias ("hesheit" → he, "minemy" → my, "haveto" → need).
   Two dataset signs never go into one word: DOG and PUPPY are different ASL signs, so PUPPY is left out
   even though "puppy" is a synonym of dog here. Synonyms that are a different sign with another meaning
@@ -174,7 +174,7 @@ recordings make sure your own signing is recognized best.
    training step is needed.
 2. Open **Translate** and sign. Each sign is found automatically: it starts when your hands come up and
    ends when they drop or hold still for a quarter of a second. No button is needed.
-3. **Recognized sign** shows the word, its confidence and the top 3 guesses. When SignBridge is not sure
+3. **Recognized sign** shows the word, its confidence and the top 3 guesses. When SignMate is not sure
    enough, it shows **?** and adds nothing. A badge shows how long after the sign the word appeared.
 4. Words collect in the **Sentence** bar in two forms:
    - the signed words in sign order (ME GO SCHOOL TOMORROW);
@@ -226,7 +226,7 @@ Honest limits:
 
 1. Open **Learn**. A random recorded word appears with the avatar signing it on a loop.
 2. Copy it in front of the camera: raise your hands, sign, then lower or still your hands.
-3. SignBridge compares your attempt with the recordings of *that* word (DTW closeness) and checks what
+3. SignMate compares your attempt with the recordings of *that* word (DTW closeness) and checks what
    the recognizer would have read it as:
    - ★★★ close match (80%+) **and** recognized as the word;
    - ★★ a good match (55%+), or recognized with 40%+;
@@ -252,7 +252,7 @@ Split screen for a Deaf signer (left) and a hearing person (right), shown as one
 Start it from **Settings → Exhibition → Start kiosk mode**, the monitor icon in the top bar, or
 **Ctrl + Shift + K**.
 - Full screen with larger text and touch targets. Train and Settings are hidden from visitors.
-- An **attract screen** (animated, with rotating tips) shows while nobody is using SignBridge. A touch,
+- An **attract screen** (animated, with rotating tips) shows while nobody is using SignMate. A touch,
   click, key, or hands held up to the camera for 0.6 s starts it.
 - After **60 seconds** with no input and no hands in view, everything resets for the next visitor:
   sentence, transcript, chat, Learn score, open dialogs and speech. It returns to Translate and shows
@@ -400,7 +400,7 @@ The full, current description is in [docs/ENGINE.md](docs/ENGINE.md). Every tuni
 
 - **Add word:** type the word or phrase, pick or type a category, add synonyms (comma-separated; used
   later when typed text is turned into signs), choose one or two hands, and optionally an emoji.
-  SignBridge refuses a word or synonym that already belongs to another sign, so translation is never
+  SignMate refuses a word or synonym that already belongs to another sign, so translation is never
   ambiguous.
 - **Edit** renames a word and changes its details; its samples are kept.
 - **Delete** removes the word and all its samples (after confirmation). A deleted built-in word is
@@ -421,7 +421,7 @@ Step-by-step guide for a second laptop (app, recorded signs and training data): 
   - **Replace everything**: deletes this computer's library first. You must tick a confirmation box.
 - Damaged or foreign files are refused with a clear message; damaged entries inside a valid file are
   skipped and counted.
-- SignBridge asks the browser to protect its storage from automatic clearing. The dashboard shows how
+- SignMate asks the browser to protect its storage from automatic clearing. The dashboard shows how
   much is stored and whether the storage is protected.
 
 ## The vocabulary (vocabulary.json)
@@ -437,14 +437,14 @@ The file is generated from a readable table in `scripts/build-vocabulary.mjs`. E
 or one synonym would point to two signs. New built-in words appear in the studio on the next start;
 your own words, edits and recordings are never overwritten.
 
-**Important:** SignBridge does not ship sign videos or descriptions. Each sign is learned from your
+**Important:** SignMate does not ship sign videos or descriptions. Each sign is learned from your
 own recordings, so have the signs checked by a fluent ASL signer, ideally a Deaf ASL user, before an
 exhibition.
 
 ## Project structure
 
 ```
-SignBridge/
+SignMate/
 ├─ public/
 │  ├─ models/                 MediaPipe hand + pose models (offline)
 │  └─ mediapipe/wasm/         MediaPipe runtime (generated by npm run setup)
@@ -490,7 +490,7 @@ SignBridge/
    │  ├─ sampleQuality.ts     trimming + the quality grade of each recording
    │  ├─ recorder.ts          frame-accurate capture from the engine
    │  └─ useRecorder.ts       countdown → capture → grade → save
-   ├─ datasets/aslSigns.ts    asl-signs dataset → SignBridge samples (matching, conversion, backup)
+   ├─ datasets/aslSigns.ts    asl-signs dataset → SignMate samples (matching, conversion, backup)
    ├─ learn/scoring.ts        Learn mode stars, streaks and the shuffled deck
    ├─ conversation/store.ts   the two-way chat of Conversation mode
    ├─ kiosk/                  inactivity timer and the reset for the next visitor
@@ -511,7 +511,7 @@ SignBridge/
    screen refresh), and only the newest frame is processed, so a slow frame never builds a backlog or lag.
 2. **Hands every frame, pose every 2nd–3rd frame.** The pose only anchors the body (face, shoulders,
    chest), so it can run less often. Both run on the GPU. If the GPU is missing, or is measured to be slower
-   than the CPU on this laptop, SignBridge switches to the CPU by itself.
+   than the CPU on this laptop, SignMate switches to the CPU by itself.
 3. **Left vs right.** Each hand is matched to the nearest wrist of the body pose, which survives crossed
    hands. MediaPipe's own handedness label (swapped, because our frames are not mirrored) and the
    position in the picture are the fallbacks.
@@ -528,9 +528,9 @@ SignBridge/
 
 | Problem | Fix |
 |---|---|
-| "Camera permission is blocked" | Click the camera icon at the right of Chrome's address bar → Allow. SignBridge restarts by itself. |
-| "The camera is busy" | Close Zoom, Teams or the Windows Camera app. SignBridge keeps retrying. |
-| "No camera found" / unplugged | Plug the webcam in. SignBridge starts as soon as Windows sees it. |
+| "Camera permission is blocked" | Click the camera icon at the right of Chrome's address bar → Allow. SignMate restarts by itself. |
+| "The camera is busy" | Close Zoom, Teams or the Windows Camera app. SignMate keeps retrying. |
+| "No camera found" / unplugged | Plug the webcam in. SignMate starts as soon as Windows sees it. |
 | "Camera needs a secure address" | Open it via `http://localhost:5180`, not via the PC's IP address or a `file://` path. |
 | Low FPS | Press **P** to see the numbers. Close other heavy apps, plug in the charger (battery saver slows the GPU), keep Camera quality on Auto. |
 | "Need more light" | Face a window or lamp; avoid a bright window behind you. |

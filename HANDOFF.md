@@ -1,4 +1,4 @@
-# SignBridge handoff: state on 2026-12-06, 15:20
+# SignMate handoff: state on 2026-12-06, 15:20
 
 This file lets a new Claude session (on another laptop) continue exactly where the last one stopped.
 Read it fully before doing anything. The owner's original plan, word for word, is in

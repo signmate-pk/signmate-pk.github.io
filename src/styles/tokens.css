@@ -1,5 +1,5 @@
 /*
- * SignBridge design tokens. Ten colour themes share one set of names, so every screen follows the
+ * SignMate design tokens. Ten colour themes share one set of names, so every screen follows the
  * theme. "dark" (Midnight) is the default. state/themes.ts lists them for the pickers.
  *
  *   --accent        buttons, links, active states (with --accent-ink as text on it)

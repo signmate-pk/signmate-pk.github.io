@@ -7,7 +7,7 @@ import { Library, type LibrarySnapshot, type StorageInfo } from "./library";
 import { loadStarterIfNeeded } from "./starter";
 import type { SampleRecord } from "./types";
 
-/** Announces library changes to the recognition worker (and any other open SignBridge tab). */
+/** Announces library changes to the recognition worker (and any other open SignMate tab). */
 const channel = typeof BroadcastChannel === "undefined" ? null : new BroadcastChannel(LIBRARY_CHANNEL);
 
 export const library = new Library(vocabularyData as unknown as VocabularyFile, undefined, (notice) => channel?.postMessage(notice));

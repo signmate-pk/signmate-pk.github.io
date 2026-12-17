@@ -3,7 +3,7 @@
  "version": 2,
  "language": "ASL",
  "languageName": "American Sign Language",
- "note": "oneOrTwoHanded is the usual handedness of the ASL citation form and only a starting hint: SignBridge measures it from your recordings. samplesCount and trained are filled in by the app. basic marks the Basic ASL set (words with training data, numbers 1–10, letters A–Z) and lists where its data comes from (dataSources). A word is only recognized once it has samples or a trained model: the basic flag alone never makes it recognizable.",
+ "note": "oneOrTwoHanded is the usual handedness of the ASL citation form and only a starting hint: SignMate measures it from your recordings. samplesCount and trained are filled in by the app. basic marks the Basic ASL set (words with training data, numbers 1–10, letters A–Z) and lists where its data comes from (dataSources). A word is only recognized once it has samples or a trained model: the basic flag alone never makes it recognizable.",
  "counts": {
   "dailyWords": 510,
   "letters": 26,

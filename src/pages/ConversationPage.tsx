@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { SignPlaybackDialog } from "../components/avatar/SignPlaybackDialog";
 import { CameraStage } from "../components/CameraStage";
 import { UrduLine } from "../components/translate/SentenceBar";
+import { SignSetToggle } from "../components/translate/SignSetToggle";
 import { conversation, type ChatMessage } from "../conversation/store";
 import { sentences } from "../language/sentence";
 import { speak } from "../language/speech";
@@ -94,7 +95,10 @@ export function ConversationPage() {
           <h2>
             <Hand aria-hidden="true" /> Signer
           </h2>
-          <span className="badge">{liveState.phase === "signing" ? "Reading signs…" : liveState.phase === "thinking" ? "Recognizing…" : "Sign to talk"}</span>
+          <div className="row gap-sm">
+            <SignSetToggle />
+            <span className="badge">{liveState.phase === "signing" ? "Reading signs…" : liveState.phase === "thinking" ? "Recognizing…" : "Sign to talk"}</span>
+          </div>
         </header>
         <CameraStage maxHeight="min(44dvh, 26rem)" />
         <div className="conversation__draft" aria-live="polite">

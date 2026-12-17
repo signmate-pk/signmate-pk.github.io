@@ -180,7 +180,7 @@ function RecognitionSection() {
     <Section icon={<AudioLines aria-hidden="true" />} title="Recognition & speech">
       <SettingRow
         title="Confidence needed"
-        description={`A sign is added to the sentence only when SignMate is at least this sure; otherwise it shows “?”. Now ${Math.round(settings.recognitionThreshold * 100)}% (${Math.round(fewShotThreshold(settings.recognitionThreshold) * 100)}% for a word you recorded but have not retrained yet).`}
+        description={`Translate and Conversation add SignMate’s best guess even below this. Below it, some signs are tried again first to find a surer word. The Accuracy Test still counts signs below it as “?”. Now ${Math.round(settings.recognitionThreshold * 100)}% (${Math.round(fewShotThreshold(settings.recognitionThreshold) * 100)}% for a word you recorded but have not retrained yet).`}
       >
         {(id) => (
           <input

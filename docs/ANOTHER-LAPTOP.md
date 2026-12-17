@@ -1,4 +1,4 @@
-# Setting up SignBridge on another laptop
+# Setting up SignMate on another laptop
 
 There are three separate things to move: **the app** (this folder), **your recorded signs** (they live
 inside the browser, not in the folder), and **the training data** (the `datasets` folder, about 9.6 GB,
@@ -12,11 +12,11 @@ only needed to build the starter library and model).
 | The training data only | **Python 3.11 or newer** (<https://www.python.org>) | Tick **"Add python.exe to PATH"** in the installer |
 | Downloading the data (instead of copying it) | A free **Kaggle account** | You sign in yourself, in your browser. The scripts never see a password |
 
-About 10 GB of free disk space is needed for the data, on the same drive as the SignBridge folder.
+About 10 GB of free disk space is needed for the data, on the same drive as the SignMate folder.
 
 ## 1. Copy the app
 
-Copy the SignBridge folder to the new laptop, for example with a USB stick. Leave out `node_modules`
+Copy the SignMate folder to the new laptop, for example with a USB stick. Leave out `node_modules`
 and `dist`: they are rebuilt on the new laptop. Without them the folder is about 30 MB. With the stick
 as drive `F:`:
 
@@ -43,11 +43,11 @@ does not move them.
 
 ## 4. The training data
 
-The scripts look for the data in a folder called `datasets` **next to** the SignBridge folder. For
+The scripts look for the data in a folder called `datasets` **next to** the SignMate folder. For
 example, if the app is at `D:\SignMate`, the data goes in `D:\datasets`.
 
 **Option A: copy it (faster).** Copy `E:\datasets` from the old laptop to the new one, so it sits next to
-the SignBridge folder. Wait until the downloads on the old laptop have finished first. If the copy is
+the SignMate folder. Wait until the downloads on the old laptop have finished first. If the copy is
 incomplete, run option B afterwards: it only fetches what is missing.
 
 **Option B: download it.** Double-click **`GET-DATASETS.bat`**. It:

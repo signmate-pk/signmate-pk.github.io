@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMPTY_LIBRARY_NOTICE, emptyLibraryNotice } from "./emptyLibrary";
+import { EMPTY_LETTERS_NOTICE, EMPTY_LIBRARY_NOTICE, emptyLettersNotice, emptyLibraryNotice } from "./emptyLibrary";
 
 describe("emptyLibraryNotice", () => {
   it("warns when the recognizer is ready but has no samples", () => {
@@ -13,6 +13,12 @@ describe("emptyLibraryNotice", () => {
   it("stays quiet while loading or after an error (those states have their own message)", () => {
     expect(emptyLibraryNotice({ state: "starting", templates: 0 })).toBeNull();
     expect(emptyLibraryNotice({ state: "error", templates: 0 })).toBeNull();
+  });
+
+  it("warns in Letters mode only when no letter has recordings", () => {
+    expect(emptyLettersNotice({ state: "ready", letterTemplates: 0 })).toBe(EMPTY_LETTERS_NOTICE);
+    expect(emptyLettersNotice({ state: "ready", letterTemplates: 288 })).toBeNull();
+    expect(emptyLettersNotice({ state: "starting", letterTemplates: 0 })).toBeNull();
   });
 
   it("says why nothing is recognized and how to fix it", () => {

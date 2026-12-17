@@ -9,7 +9,7 @@
  *                     manifest states
  *
  * Builds the starter library that ships with the app and loads on first launch:
- *   public/starter/starter-library.signbridge   a normal SignBridge backup (words, samples, model)
+ *   public/starter/starter-library.signbridge   a normal SignMate backup (words, samples, model)
  *   public/starter/manifest.json                version, sources, licences, counts
  *
  * ONLY data whose licence allows shipping goes in: the Rerun Set (CC0) and the Mendeley alphabet

@@ -1,5 +1,6 @@
 import { CameraStage } from "../components/CameraStage";
 import { BodySpaceCard, TrackingCard } from "../components/TrackingPanels";
+import { AccuracyTips } from "../components/translate/AccuracyTips";
 import { PredictionCard } from "../components/translate/PredictionCard";
 import { SentenceBar, Transcript } from "../components/translate/SentenceBar";
 import { useLiveTranslation } from "../recognition/useLiveTranslation";
@@ -25,6 +26,7 @@ export function TranslatePage() {
         <Transcript />
         <TrackingCard />
         <BodySpaceCard />
+        <AccuracyTips />
       </div>
     </div>
   );

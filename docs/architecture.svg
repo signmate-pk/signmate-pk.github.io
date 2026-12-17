@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="Inter, 'Segoe UI', Arial, sans-serif" role="img" aria-labelledby="title desc">
-  <title id="title">SignBridge architecture</title>
+  <title id="title">SignMate architecture</title>
   <desc id="desc">Sign to text: webcam, MediaPipe hand and body points, tracking, segmentation, then a Web Worker with features, a few-shot recognizer and a neural network that vote, then the sentence builder and text, speech and Urdu output. Text to sign: typed or spoken text, tokenizer, sign plan and a 3D avatar. Everything is stored in the browser's IndexedDB and runs offline.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -20,7 +20,7 @@
   </defs>
 
   <rect width="1240" height="640" fill="#ffffff" />
-  <text x="40" y="44" font-size="24" font-weight="800" fill="#0f172a">SignBridge · how it works</text>
+  <text x="40" y="44" font-size="24" font-weight="800" fill="#0f172a">SignMate · how it works</text>
   <text x="1200" y="44" text-anchor="end" font-size="13" fill="#475569">Breaking the silence, one sign at a time.</text>
 
   <!-- Lane 1: Sign → Text -->

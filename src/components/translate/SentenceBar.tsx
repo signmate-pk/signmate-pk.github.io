@@ -45,7 +45,7 @@ export function SentenceBar() {
           <span className="muted">{last ? last.gloss : "Signed words appear here, in sign order."}</span>
         ) : (
           snapshot.words.map((word, i) => (
-            <span key={`${word.wordId}-${i}`} className="gloss-chip" title={`${Math.round(word.confidence * 100)}% sure`}>
+            <span key={`${word.wordId}-${i}`} className="gloss-chip">
               {word.word.toUpperCase()}
             </span>
           ))
